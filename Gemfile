@@ -69,21 +69,19 @@ group :development, :test do
 
   # RSpec testing framework
   gem "rspec-rails", "~> 6.0"
-  
+
   # Property-based testing
   gem "rantly"
-  
+
   # Test fixtures
   gem "factory_bot_rails"
-  
+
   # Fake data generation
   gem "faker"
-  
+
   # Swagger spec generation
   gem "rswag-specs"
-end
 
-group :development do
   # N+1 query detection
   gem "bullet"
 end
