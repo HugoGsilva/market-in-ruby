@@ -9,7 +9,7 @@ RSpec.describe "User Properties", type: :model do
       property_of {
         email = "#{Rantly { string }.downcase}@example.com"
         password = Rantly { sized(10) { string } }
-        [email, password]
+        [ email, password ]
       }.check(100) do |email, password|
         # Create first user with this email
         user1 = User.create(
@@ -18,10 +18,10 @@ RSpec.describe "User Properties", type: :model do
           password: password,
           role: :gamer
         )
-        
+
         # Skip if first user creation failed for other reasons
         next unless user1.persisted?
-        
+
         # Attempt to create second user with same email
         user2 = User.new(
           name: "User 2",
@@ -29,10 +29,10 @@ RSpec.describe "User Properties", type: :model do
           password: password,
           role: :developer
         )
-        
+
         expect(user2).not_to be_valid
         expect(user2.errors[:email]).to be_present
-        
+
         # Cleanup - delete directly from database to avoid association checks
         User.unscoped.where(id: user1.id).delete_all
       end
@@ -54,22 +54,22 @@ RSpec.describe "User Properties", type: :model do
           password: password,
           role: :gamer
         )
-        
+
         # Skip if user creation failed
         next unless user.persisted?
-        
+
         # Password digest must not equal plain text password
         expect(user.password_digest).not_to eq(password)
-        
+
         # Password digest must be present
         expect(user.password_digest).to be_present
-        
+
         # User should be able to authenticate with the password
         expect(user.authenticate(password)).to eq(user)
-        
+
         # User should not authenticate with wrong password
         expect(user.authenticate("wrong_password")).to be_falsey
-        
+
         # Cleanup
         User.unscoped.where(id: user.id).delete_all
       end
@@ -91,24 +91,24 @@ RSpec.describe "User Properties", type: :model do
           password: password,
           role: :gamer
         )
-        
+
         # Skip if user creation failed
         next unless user.persisted?
-        
+
         user_id = user.id
-        
+
         # Soft delete the user
         user.discard
-        
+
         # User should be marked as discarded
         expect(user.discarded?).to be true
         expect(user.deleted_at).to be_present
-        
+
         # Record should still exist in database (using unscoped)
         deleted_user = User.unscoped.find_by(id: user_id)
         expect(deleted_user).to be_present
         expect(deleted_user.deleted_at).to be_present
-        
+
         # Cleanup
         User.unscoped.where(id: user_id).delete_all
       end
@@ -131,24 +131,24 @@ end
           password: password,
           role: :gamer
         )
-        
+
         # Skip if user creation failed
         next unless user.persisted?
-        
+
         user_id = user.id
-        
+
         # User should be found with default scope
         expect(User.find_by(id: user_id)).to be_present
-        
+
         # Soft delete the user
         user.discard
-        
+
         # User should NOT be found with default scope
         expect(User.find_by(id: user_id)).to be_nil
-        
+
         # User should still be found with unscoped
         expect(User.unscoped.find_by(id: user_id)).to be_present
-        
+
         # Cleanup
         User.unscoped.where(id: user_id).delete_all
       end
@@ -162,7 +162,7 @@ end
       property_of {
         name = Rantly { string }
         password = Rantly { sized(10) { string } }
-        [name, password]
+        [ name, password ]
       }.check(100) do |name, password|
         email = "#{SecureRandom.hex}@example.com"
         user = User.create(
@@ -171,28 +171,28 @@ end
           password: password,
           role: :gamer
         )
-        
+
         # Skip if user creation failed
         next unless user.persisted?
-        
+
         user_id = user.id
-        
+
         # Before soft delete, should show real name and email
         expect(user.anonymized_name).to eq(name)
         expect(user.masked_email).to eq(email)
-        
+
         # Soft delete the user
         user.discard
-        
+
         # After soft delete, should show anonymized data
         expect(user.anonymized_name).to eq("Deleted User")
         expect(user.masked_email).to eq("[masked]")
-        
+
         # Reload from database and verify
         deleted_user = User.unscoped.find(user_id)
         expect(deleted_user.anonymized_name).to eq("Deleted User")
         expect(deleted_user.masked_email).to eq("[masked]")
-        
+
         # Cleanup
         User.unscoped.where(id: user_id).delete_all
       end
@@ -206,7 +206,7 @@ end
       property_of {
         role = Rantly { choose(:gamer, :developer, :admin) }
         password = Rantly { sized(10) { string } }
-        [role, password]
+        [ role, password ]
       }.check(100) do |role, password|
         email = "#{SecureRandom.hex}@example.com"
         user = User.create(
@@ -215,16 +215,16 @@ end
           password: password,
           role: role
         )
-        
+
         # Skip if user creation failed
         next unless user.persisted?
-        
+
         # User should have the assigned role
         expect(user.role).to eq(role.to_s)
-        
+
         # Role should be one of the valid values
-        expect([:gamer, :developer, :admin].map(&:to_s)).to include(user.role)
-        
+        expect([ :gamer, :developer, :admin ].map(&:to_s)).to include(user.role)
+
         # Verify role methods work
         case role
         when :gamer
@@ -240,7 +240,7 @@ end
           expect(user.developer?).to be false
           expect(user.admin?).to be true
         end
-        
+
         # Cleanup
         User.unscoped.where(id: user.id).delete_all
       end
@@ -255,7 +255,7 @@ end
         # Generate password length between 1 and 15 characters
         length = Rantly { range(1, 15) }
         password = Rantly { sized(length) { string } }
-        [length, password]
+        [ length, password ]
       }.check(100) do |length, password|
         email = "#{SecureRandom.hex}@example.com"
         user = User.new(
@@ -264,7 +264,7 @@ end
           password: password,
           role: :gamer
         )
-        
+
         if length < 8
           # Password too short - should be invalid
           expect(user).not_to be_valid
