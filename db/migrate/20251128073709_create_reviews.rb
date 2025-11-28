@@ -10,6 +10,6 @@ class CreateReviews < ActiveRecord::Migration[8.0]
     end
 
     # Unique composite index on [user_id, game_id] to prevent duplicate reviews
-    add_index :reviews, [:user_id, :game_id], unique: true, name: "index_reviews_on_user_and_game"
+    add_index :reviews, [ :user_id, :game_id ], unique: true, name: "index_reviews_on_user_and_game"
   end
 end

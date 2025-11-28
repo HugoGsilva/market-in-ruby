@@ -12,6 +12,6 @@ class CreateLibraryEntries < ActiveRecord::Migration[8.0]
     end
 
     # Unique composite index on [user_id, game_id] to prevent duplicate purchases
-    add_index :library_entries, [:user_id, :game_id], unique: true, name: "index_library_entries_on_user_and_game"
+    add_index :library_entries, [ :user_id, :game_id ], unique: true, name: "index_library_entries_on_user_and_game"
   end
 end
