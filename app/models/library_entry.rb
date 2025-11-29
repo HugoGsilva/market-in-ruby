@@ -16,8 +16,8 @@ class LibraryEntry < ApplicationRecord
   validate :user_must_be_active, on: :create
 
   # Callbacks
-  before_create :capture_price_snapshot
-  before_create :set_purchased_at
+  before_validation :capture_price_snapshot, on: :create
+  before_validation :set_purchased_at, on: :create
 
   # Make records immutable after creation
   def readonly?
