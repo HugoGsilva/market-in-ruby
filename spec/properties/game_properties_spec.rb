@@ -379,7 +379,7 @@ RSpec.describe "Game Properties", type: :model do
         LibraryEntry.where(id: library_entry.id).delete_all
         Game.where(id: game.id).delete_all
         Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [developer.id, owner.id, non_owner.id, admin.id]).delete_all
+        User.unscoped.where(id: [ developer.id, owner.id, non_owner.id, admin.id ]).delete_all
       end
     end
   end

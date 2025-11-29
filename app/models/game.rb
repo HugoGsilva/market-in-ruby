@@ -5,7 +5,7 @@ class Game < ApplicationRecord
   monetize :price_cents, with_model_currency: :currency
 
   # Associations
-  belongs_to :developer, class_name: 'User'
+  belongs_to :developer, class_name: "User"
   belongs_to :genre
   has_many :library_entries, dependent: :restrict_with_error
   has_many :reviews, dependent: :restrict_with_error
@@ -41,6 +41,6 @@ class Game < ApplicationRecord
 
   def set_defaults
     self.published = true if published.nil?
-    self.currency ||= 'USD'
+    self.currency ||= "USD"
   end
 end
