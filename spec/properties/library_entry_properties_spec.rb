@@ -1,5 +1,5 @@
-require 'rails_helper'
-require 'rantly/rspec_extensions'
+require "rails_helper"
+require "rantly/rspec_extensions"
 
 RSpec.describe "LibraryEntry Properties", type: :model do
   # Feature: indie-game-store-api, Property 3: Duplicate Purchase Prevention
@@ -68,7 +68,7 @@ RSpec.describe "LibraryEntry Properties", type: :model do
         LibraryEntry.where(id: entry1.id).delete_all
         Game.where(id: game.id).delete_all
         Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [user.id, developer.id]).delete_all
+        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -143,7 +143,7 @@ end
         LibraryEntry.where(id: entry.id).delete_all
         Game.where(id: game.id).delete_all
         Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [user.id, developer.id]).delete_all
+        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -221,7 +221,7 @@ end
         LibraryEntry.where(id: entry.id).delete_all
         Game.where(id: game.id).delete_all
         Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [user.id, developer.id]).delete_all
+        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -296,7 +296,7 @@ end
         LibraryEntry.where(user_id: user.id).delete_all
         Game.where(id: game_ids).delete_all
         Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [user.id, developer.id]).delete_all
+        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -360,7 +360,7 @@ end
         # Cleanup
         Game.where(id: game.id).delete_all
         Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [user.id, developer.id]).delete_all
+        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -432,7 +432,7 @@ end
         # Cleanup
         Game.where(id: game.id).delete_all
         Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [user_id, developer.id]).delete_all
+        User.unscoped.where(id: [ user_id, developer.id ]).delete_all
       end
     end
   end
@@ -509,7 +509,7 @@ end
         LibraryEntry.where(id: entry.id).delete_all
         Game.where(id: game.id).delete_all
         Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [user.id, developer.id]).delete_all
+        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end

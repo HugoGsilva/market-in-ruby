@@ -11,7 +11,7 @@ class Genre < ApplicationRecord
   # Check if genre can be safely deleted (no associated games)
   def can_be_deleted?
     # Return true if Game model doesn't exist yet (during development)
-    return true unless Object.const_defined?('Game')
+    return true unless Object.const_defined?("Game")
 
     # Check if there are any associated games
     games.empty?

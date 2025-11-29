@@ -1,0 +1,7 @@
+#!/bin/bash
+# Auto-fix RuboCop offenses
+
+echo "Running RuboCop auto-correct..."
+docker-compose run --rm app bundle exec rubocop -a
+
+echo "Done! All auto-correctable offenses have been fixed."
