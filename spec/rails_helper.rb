@@ -41,10 +41,24 @@ RSpec.configure do |config|
     Rails.root.join('spec/fixtures')
   ]
 
-  # If you're not using ActiveRecord, or you'd prefer not to run each of your
-  # examples within a transaction, remove the following line or assign false
-  # instead of true.
+  # Use transactional fixtures for automatic rollback
+  # This is MUCH faster than manual cleanup with delete_all
   config.use_transactional_fixtures = true
+
+  # Use around hooks to ensure proper transaction handling for property tests
+  config.around(:each, type: :model) do |example|
+    ActiveRecord::Base.transaction do
+      example.run
+      raise ActiveRecord::Rollback
+    end
+  end
+
+  config.around(:each, type: :service) do |example|
+    ActiveRecord::Base.transaction do
+      example.run
+      raise ActiveRecord::Rollback
+    end
+  end
 
   # You can uncomment this line to turn off ActiveRecord support entirely.
   # config.use_active_record = false

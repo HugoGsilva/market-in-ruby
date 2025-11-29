@@ -57,8 +57,12 @@ RSpec.describe "Genre Properties", type: :model do
             # Test 2: Genre with games should NOT be deletable
             expect(genre.can_be_deleted?).to be false
 
-            # Test 3: Attempting to destroy should raise error due to restrict_with_error
-            expect { genre.destroy }.to raise_error(ActiveRecord::DeleteRestrictionError)
+            # Test 3: Attempting to destroy should fail and return false
+            # Note: destroy (without !) returns false and adds errors, doesn't raise
+            result = genre.destroy
+            expect(result).to be false
+            expect(genre.errors).to be_present
+            expect(genre.errors.full_messages.any? { |msg| msg.include?("games") }).to be true
 
             # Verify genre still exists
             expect(Genre.find_by(id: genre_id)).to be_present

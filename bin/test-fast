@@ -1,0 +1,12 @@
+#!/bin/bash
+# Fast test runner script
+
+# Run tests with optimizations:
+# - Disable bootsnap precompilation warnings
+# - Use fail-fast to stop on first failure (optional)
+# - Format output for readability
+
+DISABLE_SPRING=1 bundle exec rspec \
+  --format progress \
+  --color \
+  "$@"

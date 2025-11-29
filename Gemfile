@@ -84,4 +84,7 @@ group :development, :test do
 
   # N+1 query detection
   gem "bullet"
+
+  # Parallel test execution for faster test runs
+  gem "parallel_tests"
 end

@@ -190,6 +190,8 @@ GEM
       racc (~> 1.4)
     ostruct (0.6.3)
     parallel (1.27.0)
+    parallel_tests (5.5.0)
+      parallel
     parser (3.3.10.0)
       ast (~> 2.4.1)
       racc
@@ -380,6 +382,7 @@ DEPENDENCIES
   jwt
   kamal
   money-rails
+  parallel_tests
   pg (~> 1.1)
   puma (>= 5.0)
   pundit
