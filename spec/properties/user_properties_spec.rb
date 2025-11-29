@@ -114,6 +114,74 @@ RSpec.describe "User Properties", type: :model do
       end
     end
   end
+
+  # Feature: indie-game-store-api, Property 5: Soft-Deleted Authentication Rejection
+  # Validates: Requirements 3.2
+  describe "Property 5: Soft-Deleted Authentication Rejection" do
+    it "rejects authentication attempts from soft-deleted users" do
+      property_of {
+        password = Rantly { sized(10) { string } }
+        role = Rantly { choose(:gamer, :developer, :admin) }
+        [ password, role ]
+      }.check(100) do |password, role|
+        email = "#{SecureRandom.hex}@example.com"
+
+        # Create a user
+        user = User.create(
+          name: "Test User",
+          email: email,
+          password: password,
+          role: role
+        )
+
+        # Skip if user creation failed
+        next unless user.persisted?
+
+        user_id = user.id
+
+        # Generate JWT for the user before soft delete
+        token = JwtService.encode(user.id, user.role)
+
+        # Verify token works before soft delete
+        env = {
+          'REQUEST_METHOD' => 'GET',
+          'PATH_INFO' => '/api/v1/games',
+          'HTTP_AUTHORIZATION' => "Bearer #{token}"
+        }
+
+        app = ->(env) { [ 200, {}, [ 'OK' ] ] }
+        middleware = JwtAuthenticationMiddleware.new(app)
+
+        # Should work before soft delete
+        status, headers, body = middleware.call(env)
+        expect(status).to eq(200)
+        expect(env['current_user']).to eq(user)
+
+        # Soft delete the user
+        user.discard
+
+        # Create new request with same token
+        env2 = {
+          'REQUEST_METHOD' => 'GET',
+          'PATH_INFO' => '/api/v1/games',
+          'HTTP_AUTHORIZATION' => "Bearer #{token}"
+        }
+
+        # Should reject with 401 after soft delete
+        status2, headers2, body2 = middleware.call(env2)
+        expect(status2).to eq(401)
+        expect(env2['current_user']).to be_nil
+
+        # Parse response body to verify error message
+        response_body = JSON.parse(body2.first)
+        expect(response_body['status']).to eq(401)
+        expect(response_body['message']).to be_present
+
+        # Cleanup
+        User.unscoped.where(id: user_id).delete_all
+      end
+    end
+  end
 end
 
   # Feature: indie-game-store-api, Property 6: Soft-Deleted User Exclusion

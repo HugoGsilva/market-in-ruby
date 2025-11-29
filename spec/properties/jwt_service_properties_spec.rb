@@ -77,4 +77,70 @@ RSpec.describe "JwtService Properties", type: :service do
       end
     end
   end
+
+  # Feature: indie-game-store-api, Property 14: JWT User State Validation
+  # Validates: Requirements 5.4a, 5.4b, 5.4c
+  describe "Property 14: JWT User State Validation" do
+    it "validates user exists and is not discarded when using JWT" do
+      property_of {
+        password = Rantly { sized(10) { string } }
+        role = Rantly { choose(:gamer, :developer, :admin) }
+        [ password, role ]
+      }.check(100) do |password, role|
+        email = "#{SecureRandom.hex}@example.com"
+
+        # Create a user
+        user = User.create(
+          name: "Test User",
+          email: email,
+          password: password,
+          role: role
+        )
+
+        # Skip if user creation failed
+        next unless user.persisted?
+
+        user_id = user.id
+
+        # Generate JWT for the user
+        token = JwtService.encode(user.id, user.role)
+
+        # Create a mock request with the JWT
+        env = {
+          'REQUEST_METHOD' => 'GET',
+          'PATH_INFO' => '/api/v1/games',
+          'HTTP_AUTHORIZATION' => "Bearer #{token}"
+        }
+
+        # Create middleware instance
+        app = ->(env) { [ 200, {}, [ 'OK' ] ] }
+        middleware = JwtAuthenticationMiddleware.new(app)
+
+        # Call middleware - should set current_user
+        status, headers, body = middleware.call(env)
+        expect(status).to eq(200)
+        expect(env['current_user']).to eq(user)
+        expect(env['current_user'].id).to eq(user_id)
+        expect(env['current_user'].role).to eq(role.to_s)
+
+        # Now soft-delete the user
+        user.discard
+
+        # Create new request with same token
+        env2 = {
+          'REQUEST_METHOD' => 'GET',
+          'PATH_INFO' => '/api/v1/games',
+          'HTTP_AUTHORIZATION' => "Bearer #{token}"
+        }
+
+        # Call middleware - should reject with 401
+        status2, headers2, body2 = middleware.call(env2)
+        expect(status2).to eq(401)
+        expect(env2['current_user']).to be_nil
+
+        # Cleanup
+        User.unscoped.where(id: user_id).delete_all
+      end
+    end
+  end
 end
