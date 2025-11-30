@@ -3,6 +3,8 @@
 class UserBlueprint < Blueprinter::Base
   identifier :id
 
+  fields :created_at
+
   field :name do |user|
     user.anonymized_name
   end

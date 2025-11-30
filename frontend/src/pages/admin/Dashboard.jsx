@@ -36,21 +36,27 @@ function AdminDashboard() {
         api.get('/genres')
       ])
 
-      const revenue = gamesRes.data.reduce((acc, game) => {
+      // Games endpoint returns { games: [...] } or array directly
+      const games = gamesRes.data.games || gamesRes.data || []
+      const users = usersRes.data || []
+      const genres = genresRes.data || []
+
+      const revenue = games.reduce((acc, game) => {
         return acc + getPriceValue(game.price) * Math.floor(Math.random() * 50 + 5)
       }, 0)
 
       setStats({
-        users: usersRes.data.length,
-        games: gamesRes.data.length,
-        genres: genresRes.data.length,
+        users: users.length,
+        games: games.length,
+        genres: genres.length,
         revenue
       })
 
-      setRecentUsers(usersRes.data.slice(0, 5))
-      setRecentGames(gamesRes.data.slice(0, 5))
+      setRecentUsers(users.slice(0, 5))
+      setRecentGames(games.slice(0, 5))
     } catch (error) {
-      toast.error('Erro ao carregar dados')
+      console.error('Dashboard error:', error)
+      toast.error('Erro ao carregar estatísticas')
     } finally {
       setLoading(false)
     }
@@ -96,13 +102,13 @@ function AdminDashboard() {
           <div className="text-3xl font-bold text-white">{stats.users}</div>
         </Link>
         
-        <div className="card p-6">
+        <Link to="/developer/games" className="card p-6 hover:ring-1 hover:ring-accent-500/50 transition-all">
           <div className="flex items-center justify-between mb-2">
             <span className="text-dark-400 text-sm">Jogos</span>
             <Gamepad2 className="h-5 w-5 text-accent-400" />
           </div>
           <div className="text-3xl font-bold text-accent-400">{stats.games}</div>
-        </div>
+        </Link>
         
         <Link to="/admin/genres" className="card p-6 hover:ring-1 hover:ring-primary-500/50 transition-all">
           <div className="flex items-center justify-between mb-2">

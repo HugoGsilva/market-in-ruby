@@ -73,8 +73,10 @@ function AdminUsers() {
   }
 
   const filteredUsers = users.filter(user => {
-    const matchesSearch = user.name.toLowerCase().includes(search.toLowerCase()) ||
-                         user.email.toLowerCase().includes(search.toLowerCase())
+    const userName = user.name || ''
+    const userEmail = user.email || ''
+    const matchesSearch = userName.toLowerCase().includes(search.toLowerCase()) ||
+                         userEmail.toLowerCase().includes(search.toLowerCase())
     const matchesRole = !roleFilter || user.role === roleFilter
     return matchesSearch && matchesRole
   })

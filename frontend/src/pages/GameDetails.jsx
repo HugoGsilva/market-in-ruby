@@ -220,7 +220,7 @@ function GameDetails() {
                 )}
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4" />
-                  <span>{new Date(game.release_date).toLocaleDateString('pt-BR')}</span>
+                  <span>{game.created_at ? new Date(game.created_at).toLocaleDateString('pt-BR') : '-'}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <MessageSquare className="h-4 w-4" />

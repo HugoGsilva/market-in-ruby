@@ -9,7 +9,6 @@ import {
   Loader2,
   Tag,
   DollarSign,
-  Calendar,
   FileText
 } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -27,7 +26,6 @@ function GameForm() {
     title: '',
     description: '',
     price: '',
-    release_date: new Date().toISOString().split('T')[0],
     genre_id: ''
   })
 
@@ -54,7 +52,6 @@ function GameForm() {
         title: data.title,
         description: data.description,
         price: getPriceValue(data.price),
-        release_date: data.release_date?.split('T')[0] || new Date().toISOString().split('T')[0],
         genre_id: data.genre?.id || data.genre_id || ''
       })
     } catch (error) {
@@ -212,23 +209,6 @@ function GameForm() {
               required
             />
           </div>
-        </div>
-
-        {/* Release Date */}
-        <div>
-          <label htmlFor="release_date" className="label flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-primary-400" />
-            Data de Lançamento
-          </label>
-          <input
-            id="release_date"
-            name="release_date"
-            type="date"
-            value={formData.release_date}
-            onChange={handleChange}
-            className="input"
-            required
-          />
         </div>
 
         {/* Submit */}

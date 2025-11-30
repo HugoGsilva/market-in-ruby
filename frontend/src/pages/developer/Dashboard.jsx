@@ -34,13 +34,14 @@ function DeveloperDashboard() {
     try {
       // Get all games and filter by developer
       const { data } = await api.get('/games')
-      const myGames = data.filter(game => game.developer_id === user.id)
+      const gamesData = data.games || data || []
+      const myGames = gamesData.filter(game => game.developer?.id === user.id)
       setGames(myGames)
       
       // Calculate stats
       const totalRevenue = myGames.reduce((acc, game) => {
         // Simulated sales count based on game age
-        const daysSinceRelease = Math.max(1, Math.floor((Date.now() - new Date(game.release_date)) / (1000 * 60 * 60 * 24)))
+        const daysSinceRelease = Math.max(1, Math.floor((Date.now() - new Date(game.created_at)) / (1000 * 60 * 60 * 24)))
         const estimatedSales = Math.floor(Math.random() * 50 + 10)
         return acc + (getPriceValue(game.price) * estimatedSales)
       }, 0)
@@ -180,7 +181,7 @@ function DeveloperDashboard() {
                     </td>
                     <td className="py-4">
                       <span className="text-dark-400">
-                        {new Date(game.release_date).toLocaleDateString('pt-BR')}
+                        {game.created_at ? new Date(game.created_at).toLocaleDateString('pt-BR') : '-'}
                       </span>
                     </td>
                     <td className="py-4">

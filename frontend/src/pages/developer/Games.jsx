@@ -136,7 +136,7 @@ function DeveloperGames() {
                       {formatPrice(game.price)}
                     </span>
                     <span className="text-dark-500">
-                      {new Date(game.release_date).toLocaleDateString('pt-BR')}
+                      {game.created_at ? new Date(game.created_at).toLocaleDateString('pt-BR') : '-'}
                     </span>
                   </div>
                 </div>
