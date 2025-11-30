@@ -16,7 +16,7 @@ module Api
       # Lists all published games with pagination and eager loading
       def index
         page = (params[:page] || 1).to_i
-        per_page = [ (params[:per_page] || 20).to_i, max_per_page ].min
+        per_page = [ (params[:per_page] || default_per_page).to_i, max_per_page ].min
 
         games = Game.published.includes(:genre, :developer)
         total_count = games.count
@@ -85,6 +85,10 @@ module Api
 
       def game_params
         params.require(:game).permit(:title, :description, :price_cents, :currency, :download_url, :genre_id, :published)
+      end
+
+      def default_per_page
+        20 # Games default to 20 per page
       end
 
       def max_per_page

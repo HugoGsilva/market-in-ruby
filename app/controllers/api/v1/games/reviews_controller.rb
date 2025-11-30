@@ -14,7 +14,7 @@ module Api
         # Lists all reviews for a game with pagination
         def index
           page = (params[:page] || 1).to_i
-          per_page = [ (params[:per_page] || 20).to_i, max_per_page ].min
+          per_page = [ (params[:per_page] || default_per_page).to_i, max_per_page ].min
 
           reviews = @game.reviews.includes(:user)
           total_count = reviews.count
@@ -63,8 +63,12 @@ module Api
           params.require(:review).permit(:rating, :content)
         end
 
+        def default_per_page
+          10 # Reviews default to 10 per page
+        end
+
         def max_per_page
-          50 # Reviews have different per_page limit
+          50 # Reviews max 50 per page
         end
       end
     end
