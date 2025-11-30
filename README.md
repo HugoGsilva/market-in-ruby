@@ -1,252 +1,492 @@
-# IndieGameStore API
+# 🎮 IndieGameStore API
 
-A RESTful backend service for an independent game marketplace platform built with Ruby on Rails 8.
+Uma API RESTful para uma plataforma de marketplace de jogos independentes, construída com Ruby on Rails 8.
 
-## Overview
+## 📋 Índice
 
-The IndieGameStore API provides a complete marketplace platform for independent game developers and players. The system implements role-based access control (Admin, Developer, Gamer) with JWT authentication, soft deletion for data preservation, and comprehensive e-commerce functionality.
+- [Visão Geral](#-visão-geral)
+- [Stack Tecnológica](#-stack-tecnológica)
+- [Início Rápido](#-início-rápido)
+- [Autenticação](#-autenticação)
+- [Endpoints da API](#-endpoints-da-api)
+- [Documentação Swagger](#-documentação-swagger)
+- [Comandos Úteis](#-comandos-úteis)
+- [Testes](#-testes)
+- [Dados de Demonstração](#-dados-de-demonstração)
+- [Variáveis de Ambiente](#-variáveis-de-ambiente)
+- [Troubleshooting](#-troubleshooting)
 
-## Technology Stack
+## 🎯 Visão Geral
 
-- **Framework**: Ruby on Rails 8.x
-- **Database**: PostgreSQL 16
-- **Containerization**: Docker with Docker Compose
-- **Authentication**: JWT with HS256 signing
-- **Background Jobs**: Solid Queue (uses PostgreSQL for job storage)
-- **Ruby Version**: 3.3.0
+A IndieGameStore API fornece uma plataforma completa de marketplace para desenvolvedores e jogadores de jogos independentes. O sistema implementa:
 
-## Prerequisites
+- **Controle de Acesso por Papel (RBAC)**: Admin, Developer, Gamer
+- **Autenticação JWT**: Tokens seguros com HS256
+- **Soft Delete**: Preservação de dados com anonimização
+- **Multi-moeda**: Suporte a USD, EUR, BRL via money-rails
+- **Jobs em Background**: Solid Queue (usando PostgreSQL)
+- **Documentação Interativa**: Swagger UI
+
+## 🛠 Stack Tecnológica
+
+| Tecnologia | Versão | Descrição |
+|------------|--------|-----------|
+| Ruby | 3.3.0 | Linguagem de programação |
+| Rails | 8.x | Framework web |
+| PostgreSQL | 16 | Banco de dados |
+| Docker | - | Containerização |
+| JWT | - | Autenticação |
+| Solid Queue | - | Jobs em background |
+| RSpec | - | Testes |
+| Rswag | - | Documentação Swagger |
+
+## 🚀 Início Rápido
+
+### Pré-requisitos
 
 - Docker
 - Docker Compose
 
-## Getting Started
-
-### 1. Clone the Repository
+### 1. Clone o Repositório
 
 ```bash
 git clone <repository-url>
-cd indie-game-store-api
+cd trabalho-final-HugoGsilva
 ```
 
-### 2. Environment Configuration
-
-Copy the example environment file:
+### 2. Configure as Variáveis de Ambiente
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env` and update the values as needed (especially `JWT_SECRET_KEY` for production).
-
-### 3. Build and Start Services
-
-Build the Docker images:
+### 3. Inicie os Serviços
 
 ```bash
-docker-compose build
+# Build e start
+docker compose up --build
+
+# Ou em background
+docker compose up -d --build
 ```
 
-Start all services (Rails app + PostgreSQL):
+### 4. Popule o Banco com Dados de Demo
 
 ```bash
-docker-compose up
+docker compose exec app rails db:seed
 ```
 
-The API will be available at `http://localhost:3000`
+### 5. Acesse a API
 
-To run in background:
+- **API Base URL**: http://localhost:3000
+- **Swagger UI**: http://localhost:3000/api-docs
+
+## 🔐 Autenticação
+
+A API usa JWT (JSON Web Tokens) para autenticação. O token deve ser enviado no header `Authorization`.
+
+### Login
 
 ```bash
-docker-compose up -d
+# Request
+curl -X POST http://localhost:3000/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "admin@indiegamestore.com", "password": "password123"}'
+
+# Response
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9...",
+  "user": {
+    "id": 1,
+    "email": "admin@indiegamestore.com",
+    "name": "Admin User",
+    "role": "admin"
+  }
+}
 ```
 
-### 4. Database Setup
-
-The database is automatically prepared on startup. If you need to manually run migrations:
+### Usando o Token
 
 ```bash
-docker-compose exec app rails db:migrate
+# Adicione o header Authorization em todas as requisições autenticadas
+curl -X GET http://localhost:3000/api/v1/library_entries \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9..."
 ```
 
-To seed the database with sample data:
+### Credenciais de Demo
+
+| Role | Email | Senha |
+|------|-------|-------|
+| **Admin** | admin@indiegamestore.com | password123 |
+| **Developer** | dev@indiegamestore.com | password123 |
+| **Developer** | pixelmaster@indiegamestore.com | password123 |
+| **Developer** | retrostudio@indiegamestore.com | password123 |
+| **Gamer** | gamer@indiegamestore.com | password123 |
+| **Gamer** | casual@indiegamestore.com | password123 |
+| **Gamer** | retrolover@indiegamestore.com | password123 |
+
+## 📡 Endpoints da API
+
+### Autenticação
+| Método | Endpoint | Descrição | Auth |
+|--------|----------|-----------|------|
+| POST | `/api/v1/auth/login` | Login do usuário | ❌ |
+
+### Usuários
+| Método | Endpoint | Descrição | Auth |
+|--------|----------|-----------|------|
+| POST | `/api/v1/users` | Registrar novo usuário | ❌ |
+| DELETE | `/api/v1/users/:id` | Deletar usuário (soft delete) | ✅ |
+
+### Gêneros
+| Método | Endpoint | Descrição | Auth |
+|--------|----------|-----------|------|
+| GET | `/api/v1/genres` | Listar todos os gêneros | ❌ |
+| GET | `/api/v1/genres/:id` | Detalhes de um gênero | ❌ |
+| POST | `/api/v1/genres` | Criar gênero | ✅ Admin |
+| PATCH | `/api/v1/genres/:id` | Atualizar gênero | ✅ Admin |
+| DELETE | `/api/v1/genres/:id` | Deletar gênero | ✅ Admin |
+
+### Jogos
+| Método | Endpoint | Descrição | Auth |
+|--------|----------|-----------|------|
+| GET | `/api/v1/games` | Listar jogos (publicados) | ❌ |
+| GET | `/api/v1/games/:id` | Detalhes de um jogo | ❌ |
+| POST | `/api/v1/games` | Criar jogo | ✅ Developer |
+| PATCH | `/api/v1/games/:id` | Atualizar jogo | ✅ Developer (dono) |
+| DELETE | `/api/v1/games/:id` | Deletar jogo | ✅ Developer (dono) / Admin |
+
+#### Filtros para Games
+```bash
+# Por gênero
+GET /api/v1/games?genre_id=1
+
+# Por desenvolvedor
+GET /api/v1/games?developer_id=2
+
+# Paginação
+GET /api/v1/games?page=1&per_page=20
+```
+
+### Reviews
+| Método | Endpoint | Descrição | Auth |
+|--------|----------|-----------|------|
+| GET | `/api/v1/games/:game_id/reviews` | Listar reviews de um jogo | ❌ |
+| POST | `/api/v1/games/:game_id/reviews` | Criar review | ✅ Gamer (deve possuir o jogo) |
+| PATCH | `/api/v1/reviews/:id` | Atualizar review | ✅ Autor |
+| DELETE | `/api/v1/reviews/:id` | Deletar review | ✅ Autor / Admin |
+
+### Biblioteca (Compras)
+| Método | Endpoint | Descrição | Auth |
+|--------|----------|-----------|------|
+| GET | `/api/v1/library_entries` | Listar jogos comprados | ✅ |
+| POST | `/api/v1/library_entries` | Comprar um jogo | ✅ Gamer |
+
+## 📚 Documentação Swagger
+
+Acesse a documentação interativa da API:
+
+```
+http://localhost:3000/api-docs
+```
+
+Na interface Swagger você pode:
+- Ver todos os endpoints disponíveis
+- Testar requisições diretamente
+- Ver schemas de request/response
+- Copiar exemplos de código
+
+## 🔧 Comandos Úteis
+
+### Gerenciamento de Containers
 
 ```bash
-docker-compose exec app rails db:seed
+# Iniciar serviços
+docker compose up
+
+# Iniciar em background
+docker compose up -d
+
+# Parar serviços
+docker compose down
+
+# Ver logs
+docker compose logs -f app
+
+# Ver status dos containers
+docker compose ps
+
+# Rebuild completo
+docker compose down && docker compose build && docker compose up
 ```
 
-## Docker Commands Reference
-
-### Service Management
+### Rails Console
 
 ```bash
-# Start all services
-docker-compose up
+# Acessar console Rails
+docker compose exec app rails console
 
-# Start in background
-docker-compose up -d
-
-# Stop all services
-docker-compose down
-
-# View logs
-docker-compose logs -f app
-
-# Rebuild images
-docker-compose build
+# Ou abreviado
+docker compose exec app rails c
 ```
 
-### Rails Commands
+### Banco de Dados
 
 ```bash
-# Rails console
-docker-compose exec app rails console
+# Rodar migrations
+docker compose exec app rails db:migrate
 
-# Run migrations
-docker-compose exec app rails db:migrate
+# Rollback última migration
+docker compose exec app rails db:rollback
 
-# Reset database
-docker-compose exec app rails db:reset
+# Reset completo (drop + create + migrate + seed)
+docker compose exec app rails db:reset
 
-# Run tests
-docker-compose exec app bundle exec rspec
+# Apenas seed
+docker compose exec app rails db:seed
 
-# Generate model/controller
-docker-compose exec app rails generate model ModelName
+# Ver status das migrations
+docker compose exec app rails db:migrate:status
 ```
 
-### Bundle Commands
+### Gems
 
 ```bash
-# Install gems (after adding to Gemfile)
-docker-compose exec app bundle install
+# Instalar gems
+docker compose exec app bundle install
 
-# Update gems
-docker-compose exec app bundle update
+# Atualizar gems
+docker compose exec app bundle update
 ```
 
-## Project Structure
+## 🧪 Testes
 
-```
-.
-├── app/
-│   ├── controllers/      # API controllers
-│   ├── models/           # ActiveRecord models
-│   ├── jobs/             # Background jobs
-│   └── mailers/          # Email mailers
-├── config/
-│   ├── database.yml      # Database configuration
-│   ├── routes.rb         # API routes
-│   └── initializers/     # App initializers
-├── db/
-│   ├── migrate/          # Database migrations
-│   └── seeds.rb          # Seed data
-├── spec/                 # RSpec tests
-├── Dockerfile.dev        # Development Docker image
-├── docker-compose.yml    # Docker Compose configuration
-└── .env.example          # Environment variables template
-```
-
-## Environment Variables
-
-Required environment variables (see `.env.example`):
-
-- `DATABASE_URL`: PostgreSQL connection string
-- `RAILS_ENV`: Rails environment (development/test/production)
-- `JWT_SECRET_KEY`: Secret key for JWT signing (CHANGE IN PRODUCTION!)
-- `SMTP_ADDRESS`: SMTP server address
-- `SMTP_PORT`: SMTP server port
-- `SMTP_USERNAME`: SMTP username
-- `SMTP_PASSWORD`: SMTP password
-- `SMTP_DOMAIN`: Email domain
-
-## Development
-
-### Running Tests
+### Rodar Todos os Testes
 
 ```bash
-# Run all tests
-docker-compose exec app bundle exec rspec
-
-# Run specific test file
-docker-compose exec app bundle exec rspec spec/models/user_spec.rb
-
-# Run property-based tests
-docker-compose exec app bundle exec rspec spec/properties/
+docker compose exec app bundle exec rspec
 ```
 
-### Database Management
+### Testes por Categoria
 
 ```bash
-# Create database
-docker-compose exec app rails db:create
+# Testes de propriedade (property-based)
+docker compose exec app bundle exec rspec spec/properties/
 
-# Run migrations
-docker-compose exec app rails db:migrate
+# Testes de factories
+docker compose exec app bundle exec rspec spec/factories_spec.rb
 
-# Rollback migration
-docker-compose exec app rails db:rollback
+# Testes de requests/integração
+docker compose exec app bundle exec rspec spec/requests/
 
-# Reset database (drop, create, migrate, seed)
-docker-compose exec app rails db:reset
+# Teste específico
+docker compose exec app bundle exec rspec spec/properties/user_properties_spec.rb
 ```
 
-## API Documentation
-
-Once the application is running, API documentation will be available at:
-
-- Swagger UI: `http://localhost:3000/api-docs`
-
-## Troubleshooting
-
-### Port Already in Use
-
-If port 3000 or 5432 is already in use, you can change the ports in `docker-compose.yml`:
-
-```yaml
-services:
-  app:
-    ports:
-      - "3001:3000"  # Change 3001 to your preferred port
-  db:
-    ports:
-      - "5433:5432"  # Change 5433 to your preferred port
-```
-
-### Database Connection Issues
-
-If you encounter database connection issues:
-
-1. Ensure PostgreSQL container is healthy:
-   ```bash
-   docker-compose ps
-   ```
-
-2. Check database logs:
-   ```bash
-   docker-compose logs db
-   ```
-
-3. Restart services:
-   ```bash
-   docker-compose down
-   docker-compose up
-   ```
-
-### Rebuilding After Gemfile Changes
-
-After adding or updating gems in the Gemfile:
+### Opções de Formatação
 
 ```bash
-docker-compose down
-docker-compose build
-docker-compose up
+# Formato detalhado
+docker compose exec app bundle exec rspec --format documentation
+
+# Formato progresso (padrão)
+docker compose exec app bundle exec rspec --format progress
+
+# Com seed específico (reproduzir ordem)
+docker compose exec app bundle exec rspec --seed 12345
 ```
 
-## License
+### Gerar Documentação Swagger
 
-[Your License Here]
+```bash
+docker compose exec app rails rswag:specs:swaggerize
+```
 
-## Contributing
+## 📊 Dados de Demonstração
 
-[Your Contributing Guidelines Here]
+O arquivo `db/seeds.rb` cria dados de demonstração:
+
+| Entidade | Quantidade | Detalhes |
+|----------|------------|----------|
+| **Gêneros** | 8 | RPG, FPS, Platformer, Puzzle, Adventure, Roguelike, Simulation, Strategy |
+| **Usuários** | 7 | 1 admin, 3 developers, 3 gamers |
+| **Jogos** | 10 | 9 publicados, 1 não publicado |
+| **Compras** | 11 | Distribuídas entre gamers |
+| **Reviews** | 9 | Ratings de 3 a 5 estrelas |
+
+### Jogos de Exemplo
+
+| Título | Preço | Gênero | Developer |
+|--------|-------|--------|-----------|
+| Dungeon Quest | $14.99 | RPG | Indie Dev Studio |
+| Space Explorer | $9.99 | Adventure | Indie Dev Studio |
+| Pixel Runner | $2.99 | Platformer | Pixel Master Games |
+| Neon Blaster | $7.99 | FPS | Pixel Master Games |
+| Farm Tycoon | $12.99 | Simulation | Retro Studios |
+| Castle Defense | €10.99 | Strategy | Retro Studios |
+| Super Jump Bros | R$19.99 | Platformer | Retro Studios |
+
+## 🌍 Variáveis de Ambiente
+
+Veja `.env.example` para todas as variáveis disponíveis:
+
+### Desenvolvimento
+```env
+DATABASE_URL=postgres://postgres:password@db:5432/indie_game_store_development
+RAILS_ENV=development
+JWT_SECRET_KEY=sua_chave_secreta_aqui
+```
+
+### Produção
+```env
+# Banco de Dados
+DATABASE_URL=postgres://user:pass@host:5432/indie_game_store_production
+
+# Rails
+RAILS_ENV=production
+SECRET_KEY_BASE=sua_secret_key_base_aqui
+JWT_SECRET_KEY=sua_chave_jwt_segura_aqui
+
+# SMTP (Email)
+SMTP_ADDRESS=smtp.exemplo.com
+SMTP_PORT=587
+SMTP_USERNAME=seu_usuario
+SMTP_PASSWORD=sua_senha
+SMTP_DOMAIN=exemplo.com
+MAILER_SENDER=noreply@exemplo.com
+
+# CORS
+CORS_ALLOWED_ORIGINS=https://seusite.com,https://www.seusite.com
+
+# Hosts permitidos
+ALLOWED_HOSTS=seusite.com,www.seusite.com
+```
+
+## 🔍 Troubleshooting
+
+### Porta em Uso
+
+```bash
+# Verificar o que está usando a porta
+netstat -ano | findstr :3000
+
+# Ou altere a porta no docker-compose.yml
+ports:
+  - "3001:3000"
+```
+
+### Problemas de Conexão com Banco
+
+```bash
+# Verificar status do container
+docker compose ps
+
+# Ver logs do banco
+docker compose logs db
+
+# Reiniciar serviços
+docker compose down && docker compose up
+```
+
+### Cache/Assets Desatualizados
+
+```bash
+# Limpar cache
+docker compose exec app rails tmp:clear
+
+# Rebuild completo
+docker compose down
+docker compose build --no-cache
+docker compose up
+```
+
+### Gems Não Instaladas
+
+```bash
+# Reinstalar gems
+docker compose exec app bundle install
+
+# Ou rebuild da imagem
+docker compose build
+```
+
+### Migrations Pendentes
+
+```bash
+# Ver status
+docker compose exec app rails db:migrate:status
+
+# Rodar migrations
+docker compose exec app rails db:migrate
+```
+
+## 📝 Exemplos de Uso com cURL
+
+### Fluxo Completo de Exemplo
+
+```bash
+# 1. Login como admin
+TOKEN=$(curl -s -X POST http://localhost:3000/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "admin@indiegamestore.com", "password": "password123"}' \
+  | jq -r '.token')
+
+echo "Token: $TOKEN"
+
+# 2. Criar um novo gênero (admin)
+curl -X POST http://localhost:3000/api/v1/genres \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN" \
+  -d '{"genre": {"name": "Horror", "description": "Jogos de terror"}}'
+
+# 3. Login como developer
+DEV_TOKEN=$(curl -s -X POST http://localhost:3000/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "dev@indiegamestore.com", "password": "password123"}' \
+  | jq -r '.token')
+
+# 4. Criar um jogo (developer)
+curl -X POST http://localhost:3000/api/v1/games \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $DEV_TOKEN" \
+  -d '{
+    "game": {
+      "title": "Scary Night",
+      "description": "Um jogo de terror assustador",
+      "price": "19.99",
+      "currency": "USD",
+      "genre_id": 1,
+      "download_url": "https://example.com/scary-night"
+    }
+  }'
+
+# 5. Login como gamer
+GAMER_TOKEN=$(curl -s -X POST http://localhost:3000/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "gamer@indiegamestore.com", "password": "password123"}' \
+  | jq -r '.token')
+
+# 6. Comprar um jogo
+curl -X POST http://localhost:3000/api/v1/library_entries \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $GAMER_TOKEN" \
+  -d '{"library_entry": {"game_id": 1}}'
+
+# 7. Ver biblioteca
+curl -X GET http://localhost:3000/api/v1/library_entries \
+  -H "Authorization: Bearer $GAMER_TOKEN"
+
+# 8. Criar review
+curl -X POST http://localhost:3000/api/v1/games/1/reviews \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $GAMER_TOKEN" \
+  -d '{"review": {"rating": 5, "content": "Jogo incrível!"}}'
+```
+
+## 📄 Licença
+
+Este projeto foi desenvolvido como trabalho final para a disciplina de Desenvolvimento Web III - TADS24 - IFPR.
+
+## 👤 Autor
+
+Hugo G. Silva - [@HugoGsilva](https://github.com/HugoGsilva)
