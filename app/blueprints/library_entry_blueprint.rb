@@ -13,8 +13,8 @@ class LibraryEntryBlueprint < Blueprinter::Base
     }
   end
 
-  association :game, blueprint: GameBlueprint do |entry, options|
-    # Pass the user as current_user so GameBlueprint includes download_url
-    options.merge(current_user: entry.user)
+  # Include game with download_url (owner always has access via library)
+  field :game do |entry|
+    GameBlueprint.render_as_hash(entry.game, current_user: entry.user)
   end
 end

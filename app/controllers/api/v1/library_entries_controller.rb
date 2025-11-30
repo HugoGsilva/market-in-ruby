@@ -7,15 +7,47 @@ module Api
       before_action :authenticate_user!
 
       # GET /api/v1/library_entries
+      # Lists user's owned games with download URLs
       def index
-        # TODO: Implement in Task 24
-        render json: { message: "Not implemented yet" }, status: :not_implemented
+        entries = current_user.library_entries.includes(game: [ :genre, :developer ])
+
+        render json: LibraryEntryBlueprint.render(entries), status: :ok
       end
 
       # POST /api/v1/library_entries
+      # Purchases a game using PurchaseService
+      # Request body: { game_id: 1, currency: "USD" }
       def create
-        # TODO: Implement in Task 24
-        render json: { message: "Not implemented yet" }, status: :not_implemented
+        game = Game.find_by(id: purchase_params[:game_id])
+
+        unless game
+          return render_error(404, "Not Found", "Game not found")
+        end
+
+        result = PurchaseService.new(
+          current_user,
+          game,
+          currency: purchase_params[:currency]
+        ).call
+
+        if result.success?
+          render json: LibraryEntryBlueprint.render(result.data), status: :created
+        else
+          case result.error_type
+          when :conflict
+            render_error(409, "Conflict", result.error_message)
+          when :not_found
+            render_error(404, "Not Found", result.error_message)
+          else
+            render_error(422, "Unprocessable Entity", result.error_message)
+          end
+        end
+      end
+
+      private
+
+      def purchase_params
+        params.permit(:game_id, :currency)
       end
     end
   end

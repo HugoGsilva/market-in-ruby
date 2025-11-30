@@ -49,7 +49,12 @@ class PurchaseService
   rescue ActiveRecord::RecordNotUnique
     Result.failure(:conflict, "You already own this game")
   rescue ActiveRecord::RecordInvalid => e
-    Result.failure(:validation_error, e.message)
+    # Check if it's a duplicate purchase validation error
+    if e.message.include?("already owns")
+      Result.failure(:conflict, "You already own this game")
+    else
+      Result.failure(:validation_error, e.message)
+    end
   rescue GameNotFoundError => e
     Result.failure(:not_found, e.message)
   rescue CurrencyMismatchError => e
