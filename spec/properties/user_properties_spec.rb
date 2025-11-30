@@ -349,3 +349,207 @@ end
       end
     end
   end
+
+  # Feature: indie-game-store-api, Property 35: Soft-Deleted Developer Game Unpublishing
+  # Validates: Requirements 11.2
+  describe "Property 35: Soft-Deleted Developer Game Unpublishing" do
+    it "unpublishes all games when a developer is soft-deleted" do
+      property_of {
+        password = Rantly { sized(10) { string } }
+        # Generate 1-5 games for the developer
+        num_games = Rantly { range(1, 5) }
+        [ password, num_games ]
+      }.check(100) do |password, num_games|
+        email = "#{SecureRandom.hex}@example.com"
+
+        # Create a developer user
+        developer = User.create(
+          name: "Developer User",
+          email: email,
+          password: password,
+          role: :developer
+        )
+
+        # Skip if user creation failed
+        next unless developer.persisted?
+
+        developer_id = developer.id
+
+        # Create a genre for the games
+        genre = Genre.create(name: "Genre #{SecureRandom.hex}", description: "Test genre")
+        next unless genre.persisted?
+
+        # Create multiple games for this developer
+        game_ids = []
+        num_games.times do |i|
+          game = Game.create(
+            title: "Game #{i} #{SecureRandom.hex}",
+            description: "Test game #{i}",
+            price_cents: 1000,
+            currency: 'USD',
+            download_url: "https://example.com/game#{i}",
+            published: true,
+            developer_id: developer_id,
+            genre_id: genre.id
+          )
+          game_ids << game.id if game.persisted?
+        end
+
+        # Skip if no games were created
+        next if game_ids.empty?
+
+        # All games should be published before soft delete
+        game_ids.each do |game_id|
+          game = Game.find(game_id)
+          expect(game.published).to be true
+        end
+
+        # Soft delete the developer using UserDeletionService
+        service = UserDeletionService.new(developer)
+        result = service.call
+
+        expect(result.success?).to be true
+
+        # Manually trigger the cleanup job (simulating async execution)
+        # The after_discard callback enqueues this job, but in tests we call it directly
+        UserCleanupJob.new.perform(developer_id)
+
+        # All games should now be unpublished
+        game_ids.each do |game_id|
+          game = Game.find(game_id)
+          expect(game.published).to be false
+        end
+
+        # Cleanup
+        Game.where(id: game_ids).delete_all
+        Genre.where(id: genre.id).delete_all
+        User.unscoped.where(id: developer_id).delete_all
+      end
+    end
+  end
+
+  # Feature: indie-game-store-api, Property 36: Soft Delete Preserves User Associations
+  # Validates: Requirements 11.3, 11.4
+  describe "Property 36: Soft Delete Preserves User Associations" do
+    it "preserves LibraryEntry and Review records when user is soft-deleted" do
+      property_of {
+        password = Rantly { sized(10) { string } }
+        # Generate 1-3 library entries and reviews
+        num_entries = Rantly { range(1, 3) }
+        [ password, num_entries ]
+      }.check(100) do |password, num_entries|
+        email = "#{SecureRandom.hex}@example.com"
+
+        # Create a user
+        user = User.create(
+          name: "Test User",
+          email: email,
+          password: password,
+          role: :gamer
+        )
+
+        # Skip if user creation failed
+        next unless user.persisted?
+
+        user_id = user.id
+
+        # Create a developer for the games
+        dev_email = "#{SecureRandom.hex}@example.com"
+        developer = User.create(
+          name: "Developer",
+          email: dev_email,
+          password: password,
+          role: :developer
+        )
+        next unless developer.persisted?
+
+        # Create a genre for the games
+        genre = Genre.create(name: "Genre #{SecureRandom.hex}", description: "Test genre")
+        next unless genre.persisted?
+
+        # Create games, library entries, and reviews
+        library_entry_ids = []
+        review_ids = []
+
+        num_entries.times do |i|
+          # Create a game
+          game = Game.create(
+            title: "Game #{i} #{SecureRandom.hex}",
+            description: "Test game #{i}",
+            price_cents: 1000,
+            currency: 'USD',
+            download_url: "https://example.com/game#{i}",
+            published: true,
+            developer_id: developer.id,
+            genre_id: genre.id
+          )
+          next unless game.persisted?
+
+          # Create library entry
+          library_entry = LibraryEntry.create(
+            user_id: user_id,
+            game_id: game.id,
+            purchased_at: Time.current,
+            price_paid_cents: game.price_cents,
+            currency_paid: game.currency
+          )
+          library_entry_ids << library_entry.id if library_entry.persisted?
+
+          # Create review
+          review = Review.create(
+            user_id: user_id,
+            game_id: game.id,
+            rating: 5,
+            content: "Great game!"
+          )
+          review_ids << review.id if review.persisted?
+        end
+
+        # Skip if no entries were created
+        next if library_entry_ids.empty? && review_ids.empty?
+
+        # Verify associations exist before soft delete
+        library_entry_ids.each do |entry_id|
+          entry = LibraryEntry.find(entry_id)
+          expect(entry.user_id).to eq(user_id)
+        end
+
+        review_ids.each do |review_id|
+          review = Review.find(review_id)
+          expect(review.user_id).to eq(user_id)
+        end
+
+        # Soft delete the user using UserDeletionService
+        service = UserDeletionService.new(user)
+        result = service.call
+
+        expect(result.success?).to be true
+
+        # Verify user is soft-deleted
+        expect(User.find_by(id: user_id)).to be_nil
+        deleted_user = User.unscoped.find(user_id)
+        expect(deleted_user.discarded?).to be true
+
+        # Verify LibraryEntry records are preserved with intact foreign keys
+        library_entry_ids.each do |entry_id|
+          entry = LibraryEntry.find(entry_id)
+          expect(entry).to be_present
+          expect(entry.user_id).to eq(user_id)
+        end
+
+        # Verify Review records are preserved with intact foreign keys
+        review_ids.each do |review_id|
+          review = Review.find(review_id)
+          expect(review).to be_present
+          expect(review.user_id).to eq(user_id)
+        end
+
+        # Cleanup
+        Review.where(id: review_ids).delete_all
+        LibraryEntry.where(id: library_entry_ids).delete_all
+        Game.where(developer_id: developer.id).delete_all
+        Genre.where(id: genre.id).delete_all
+        User.unscoped.where(id: [ user_id, developer.id ]).delete_all
+      end
+    end
+  end

@@ -384,3 +384,129 @@ RSpec.describe "Game Properties", type: :model do
     end
   end
 end
+
+  # Feature: indie-game-store-api, Property 34: Unpublish Preserves Associations
+  # Validates: Requirements 10.1, 11.1
+  describe "Property 34: Unpublish Preserves Associations" do
+    it "preserves LibraryEntry and Review records when game is unpublished" do
+      property_of {
+        password = Rantly { sized(10) { string } }
+        # Generate 1-3 library entries and reviews
+        num_users = Rantly { range(1, 3) }
+        [ password, num_users ]
+      }.check(100) do |password, num_users|
+        # Create a developer user
+        developer = User.create(
+          name: "Developer",
+          email: "#{SecureRandom.hex}@example.com",
+          password: password,
+          role: :developer
+        )
+
+        # Skip if developer creation failed
+        next unless developer.persisted?
+
+        # Create a genre
+        genre = Genre.create(
+          name: "Genre #{SecureRandom.hex}",
+          description: "Test genre"
+        )
+
+        # Skip if genre creation failed
+        next unless genre.persisted?
+
+        # Create a game
+        game = Game.create(
+          title: "Game #{SecureRandom.hex}",
+          description: "Test description",
+          price_cents: 1000,
+          currency: 'USD',
+          download_url: "https://example.com/download",
+          developer: developer,
+          genre: genre,
+          published: true
+        )
+
+        # Skip if game creation failed
+        next unless game.persisted?
+
+        # Create multiple users with library entries and reviews
+        user_ids = []
+        library_entry_ids = []
+        review_ids = []
+
+        num_users.times do |i|
+          user = User.create(
+            name: "User #{i}",
+            email: "#{SecureRandom.hex}@example.com",
+            password: password,
+            role: :gamer
+          )
+          next unless user.persisted?
+          user_ids << user.id
+
+          # Create library entry
+          library_entry = LibraryEntry.create(
+            user: user,
+            game: game,
+            purchased_at: Time.current,
+            price_paid_cents: game.price_cents,
+            currency_paid: game.currency
+          )
+          library_entry_ids << library_entry.id if library_entry.persisted?
+
+          # Create review
+          review = Review.create(
+            user: user,
+            game: game,
+            rating: 5,
+            content: "Great game!"
+          )
+          review_ids << review.id if review.persisted?
+        end
+
+        # Skip if no entries were created
+        next if library_entry_ids.empty? && review_ids.empty?
+
+        # Count associations before unpublish
+        library_entries_before = LibraryEntry.where(game_id: game.id).count
+        reviews_before = Review.where(game_id: game.id).count
+
+        expect(library_entries_before).to be > 0
+        expect(reviews_before).to be > 0
+
+        # Unpublish the game
+        game.unpublish!
+        expect(game.published).to be false
+
+        # Verify LibraryEntry records are preserved
+        library_entries_after = LibraryEntry.where(game_id: game.id).count
+        expect(library_entries_after).to eq(library_entries_before)
+
+        # Verify Review records are preserved
+        reviews_after = Review.where(game_id: game.id).count
+        expect(reviews_after).to eq(reviews_before)
+
+        # Verify all specific library entries still exist
+        library_entry_ids.each do |entry_id|
+          entry = LibraryEntry.find(entry_id)
+          expect(entry).to be_present
+          expect(entry.game_id).to eq(game.id)
+        end
+
+        # Verify all specific reviews still exist
+        review_ids.each do |review_id|
+          review = Review.find(review_id)
+          expect(review).to be_present
+          expect(review.game_id).to eq(game.id)
+        end
+
+        # Cleanup
+        Review.where(id: review_ids).delete_all
+        LibraryEntry.where(id: library_entry_ids).delete_all
+        Game.where(id: game.id).delete_all
+        Genre.where(id: genre.id).delete_all
+        User.unscoped.where(id: user_ids + [ developer.id ]).delete_all
+      end
+    end
+  end
