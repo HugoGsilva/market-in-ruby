@@ -91,7 +91,13 @@ function AdminGenres() {
       toast.success('Gênero excluído!')
       setDeleteId(null)
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Erro ao excluir gênero')
+      const details = error.response?.data?.details || []
+      if (details.some(d => d.includes('restrict_with_error') || d.includes('Cannot delete'))) {
+        toast.error('Não é possível excluir este gênero pois existem jogos associados')
+      } else {
+        toast.error(error.response?.data?.message || 'Erro ao excluir gênero')
+      }
+      setDeleteId(null)
     }
   }
 

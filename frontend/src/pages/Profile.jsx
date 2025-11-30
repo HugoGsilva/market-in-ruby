@@ -47,17 +47,40 @@ function Profile() {
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault()
-    // API endpoint não implementado ainda
-    toast.error('Funcionalidade em desenvolvimento - Edição de perfil ainda não disponível')
-    setEditing(false)
+    setLoading(true)
+    
+    try {
+      const response = await api.patch(`/users/${user.id}`, { user: formData })
+      updateUser(response.data)
+      toast.success('Perfil atualizado com sucesso!')
+      setEditing(false)
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Erro ao atualizar perfil')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleChangePassword = async (e) => {
     e.preventDefault()
-    // API endpoint não implementado ainda
-    toast.error('Funcionalidade em desenvolvimento - Alteração de senha ainda não disponível')
-    setChangingPassword(false)
-    setPasswordData({ current_password: '', password: '', password_confirmation: '' })
+    
+    if (passwordData.password !== passwordData.password_confirmation) {
+      toast.error('As senhas não coincidem')
+      return
+    }
+    
+    setLoading(true)
+    
+    try {
+      await api.patch(`/users/${user.id}`, { user: passwordData })
+      toast.success('Senha alterada com sucesso!')
+      setChangingPassword(false)
+      setPasswordData({ current_password: '', password: '', password_confirmation: '' })
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Erro ao alterar senha')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleDeleteAccount = async () => {

@@ -13,8 +13,8 @@ Rails.application.routes.draw do
       # Authentication
       post "auth/login", to: "authentication#login"
 
-      # Users (registration and deletion)
-      resources :users, only: [ :create, :destroy ]
+      # Users (full CRUD for admin)
+      resources :users, only: [ :index, :show, :create, :update, :destroy ]
 
       # Genres (CRUD - admin only for CUD)
       resources :genres, only: [ :index, :show, :create, :update, :destroy ]

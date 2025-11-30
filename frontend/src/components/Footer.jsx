@@ -63,7 +63,7 @@ function Footer() {
         {/* Bottom */}
         <div className="border-t border-dark-800 mt-8 pt-8 flex flex-col md:flex-row items-center justify-between">
           <p className="text-dark-500 text-sm flex items-center">
-            Feito com <Heart className="h-4 w-4 text-red-500 mx-1" /> para DWIII - TADS24 - IFPR
+            Feito com <Heart className="h-4 w-4 text-red-500 mx-1" /> para WEBIII - TADS24 - IFPR
           </p>
           <div className="flex items-center space-x-4 mt-4 md:mt-0">
             <a 

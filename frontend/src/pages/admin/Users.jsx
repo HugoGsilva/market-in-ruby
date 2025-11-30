@@ -28,14 +28,28 @@ function AdminUsers() {
   }, [])
 
   const fetchUsers = async () => {
-    // API endpoint não implementado ainda
-    toast.error('Funcionalidade em desenvolvimento - Listagem de usuários ainda não disponível')
-    setLoading(false)
+    try {
+      setLoading(true)
+      const response = await api.get('/users')
+      setUsers(response.data)
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Erro ao carregar usuários')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleRoleChange = async (userId, newRole) => {
-    // API endpoint não implementado ainda
-    toast.error('Funcionalidade em desenvolvimento - Alteração de papel ainda não disponível')
+    try {
+      setUpdatingId(userId)
+      await api.patch(`/users/${userId}`, { user: { role: newRole } })
+      setUsers(users.map(u => u.id === userId ? { ...u, role: newRole } : u))
+      toast.success('Papel atualizado com sucesso!')
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Erro ao alterar papel')
+    } finally {
+      setUpdatingId(null)
+    }
   }
 
   const handleDelete = async (id) => {
@@ -163,7 +177,7 @@ function AdminUsers() {
                       ) : (
                         <div className="relative inline-block">
                           <select
-                            value={user.role}
+                            value={user.role || 'gamer'}
                             onChange={(e) => handleRoleChange(user.id, e.target.value)}
                             disabled={updatingId === user.id}
                             className={`px-2 py-1 rounded text-xs capitalize border appearance-none cursor-pointer pr-6 ${getRoleBadge(user.role).color}`}

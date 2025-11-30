@@ -98,8 +98,14 @@ function GameDetails() {
       setOwned(true)
       toast.success('🎮 Jogo adquirido com sucesso!')
     } catch (error) {
-      const message = error.response?.data?.message || 'Erro ao comprar jogo'
-      toast.error(message)
+      if (error.response?.status === 409) {
+        // User already owns this game
+        setOwned(true)
+        toast('Você já possui este jogo!', { icon: '🎮' })
+      } else {
+        const message = error.response?.data?.message || 'Erro ao comprar jogo'
+        toast.error(message)
+      }
     } finally {
       setPurchasing(false)
     }
