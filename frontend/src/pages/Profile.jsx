@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import api from '../services/api'
-import { 
-  User, 
-  Mail, 
-  Calendar, 
-  Shield, 
-  Save, 
+import {
+  User,
+  Mail,
+  Calendar,
+  Shield,
+  Save,
   Trash2,
   AlertCircle,
   Loader2,
@@ -19,17 +19,17 @@ import { useNavigate } from 'react-router-dom'
 function Profile() {
   const { user, logout, updateUser } = useAuth()
   const navigate = useNavigate()
-  
+
   const [editing, setEditing] = useState(false)
   const [changingPassword, setChangingPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [deleteConfirm, setDeleteConfirm] = useState(false)
-  
+
   const [formData, setFormData] = useState({
     name: '',
     email: ''
   })
-  
+
   const [passwordData, setPasswordData] = useState({
     current_password: '',
     password: '',
@@ -48,7 +48,7 @@ function Profile() {
   const handleUpdateProfile = async (e) => {
     e.preventDefault()
     setLoading(true)
-    
+
     try {
       const response = await api.patch(`/users/${user.id}`, { user: formData })
       updateUser(response.data)
@@ -63,14 +63,14 @@ function Profile() {
 
   const handleChangePassword = async (e) => {
     e.preventDefault()
-    
+
     if (passwordData.password !== passwordData.password_confirmation) {
       toast.error('As senhas não coincidem')
       return
     }
-    
+
     setLoading(true)
-    
+
     try {
       await api.patch(`/users/${user.id}`, { user: passwordData })
       toast.success('Senha alterada com sucesso!')
@@ -85,7 +85,7 @@ function Profile() {
 
   const handleDeleteAccount = async () => {
     setLoading(true)
-    
+
     try {
       await api.delete(`/users/${user.id}`)
       toast.success('Conta excluída. Até logo!')
@@ -116,7 +116,7 @@ function Profile() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-display font-bold text-white mb-8 flex items-center gap-3">
+      <h1 className="text-3xl font-display font-bold text-dark-50 mb-8 flex items-center gap-3">
         <User className="h-8 w-8 text-primary-400" />
         Meu Perfil
       </h1>
@@ -131,14 +131,14 @@ function Profile() {
               </span>
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-white">{user.name}</h2>
+              <h2 className="text-2xl font-bold text-dark-50">{user.name}</h2>
               <p className="text-dark-400">{user.email}</p>
               <div className="mt-2">
                 {getRoleBadge(user.role)}
               </div>
             </div>
           </div>
-          
+
           {!editing && (
             <button
               onClick={() => setEditing(true)}
@@ -214,7 +214,7 @@ function Profile() {
       {/* Change Password */}
       <div className="card p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+          <h3 className="text-lg font-semibold text-dark-50 flex items-center gap-2">
             <Key className="h-5 w-5 text-primary-400" />
             Alterar Senha
           </h3>
@@ -278,11 +278,11 @@ function Profile() {
           <AlertCircle className="h-5 w-5" />
           Zona de Perigo
         </h3>
-        
+
         {!deleteConfirm ? (
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-white font-medium">Excluir minha conta</p>
+              <p className="text-dark-100 font-medium">Excluir minha conta</p>
               <p className="text-dark-400 text-sm">Esta ação não pode ser desfeita</p>
             </div>
             <button

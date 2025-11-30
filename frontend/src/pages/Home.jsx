@@ -41,7 +41,7 @@ function Home() {
       if (selectedGenre) {
         params.genre_id = selectedGenre
       }
-      
+
       const response = await gamesAPI.getAll(params)
       // API returns { games: [...] }
       const gamesData = response.data.games || response.data
@@ -55,7 +55,7 @@ function Home() {
     }
   }
 
-  const filteredGames = games.filter(game => 
+  const filteredGames = games.filter(game =>
     game.title?.toLowerCase().includes(searchTerm.toLowerCase())
   )
 
@@ -75,8 +75,8 @@ function Home() {
             <div className="flex justify-center mb-6">
               <Gamepad2 className="h-16 w-16 text-primary-500" />
             </div>
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
-              Descubra Jogos <span className="text-primary-400">Incríveis</span>
+            <h1 className="text-4xl md:text-5xl font-display font-bold text-dark-50 mb-4">
+              Descubra Jogos <span className="text-primary-500">Incríveis</span>
             </h1>
             <p className="text-dark-300 text-lg mb-8">
               Explore nossa coleção de jogos independentes feitos com paixão por desenvolvedores talentosos
@@ -105,7 +105,7 @@ function Home() {
             <Filter className="h-5 w-5 mr-2" />
             <span>Filtrar por:</span>
           </div>
-          
+
           <select
             value={selectedGenre}
             onChange={(e) => {
@@ -159,23 +159,22 @@ function Home() {
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
-                
+
                 <div className="flex items-center gap-1">
                   {[...Array(pagination.totalPages)].map((_, i) => (
                     <button
                       key={i + 1}
                       onClick={() => handlePageChange(i + 1)}
-                      className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                        pagination.currentPage === i + 1
+                      className={`px-4 py-2 rounded-lg font-medium transition-colors ${pagination.currentPage === i + 1
                           ? 'bg-primary-600 text-white'
                           : 'bg-dark-700 text-dark-300 hover:bg-dark-600'
-                      }`}
+                        }`}
                     >
                       {i + 1}
                     </button>
                   ))}
                 </div>
-                
+
                 <button
                   onClick={() => handlePageChange(pagination.currentPage + 1)}
                   disabled={pagination.currentPage === pagination.totalPages}

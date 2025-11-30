@@ -3,13 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import api from '../services/api'
 import { formatPrice } from '../utils/format'
-import { 
-  ArrowLeft, 
-  ShoppingCart, 
-  Check, 
-  Star, 
-  Calendar, 
-  Tag, 
+import {
+  ArrowLeft,
+  ShoppingCart,
+  Check,
+  Star,
+  Calendar,
+  Tag,
   User,
   Gamepad2,
   AlertCircle,
@@ -25,14 +25,14 @@ function GameDetails() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { user, isAuthenticated } = useAuth()
-  
+
   const [game, setGame] = useState(null)
   const [reviews, setReviews] = useState([])
   const [loading, setLoading] = useState(true)
   const [purchasing, setPurchasing] = useState(false)
   const [owned, setOwned] = useState(false)
   const [userReview, setUserReview] = useState(null)
-  
+
   // Review form
   const [showReviewForm, setShowReviewForm] = useState(false)
   const [reviewData, setReviewData] = useState({ rating: 5, content: '' })
@@ -114,7 +114,7 @@ function GameDetails() {
   const handleReviewSubmit = async (e) => {
     e.preventDefault()
     setSubmittingReview(true)
-    
+
     try {
       if (userReview) {
         // Update existing review
@@ -140,7 +140,7 @@ function GameDetails() {
 
   const handleDeleteReview = async () => {
     if (!confirm('Tem certeza que deseja excluir sua review?')) return
-    
+
     try {
       await api.delete(`/reviews/${userReview.id}`)
       setReviews(reviews.filter(r => r.id !== userReview.id))
@@ -162,14 +162,14 @@ function GameDetails() {
 
   if (!game) return null
 
-  const averageRating = reviews.length > 0 
+  const averageRating = reviews.length > 0
     ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
     : null
 
   return (
     <div className="max-w-6xl mx-auto">
       {/* Back Button */}
-      <button 
+      <button
         onClick={() => navigate(-1)}
         className="flex items-center text-dark-400 hover:text-white mb-6 transition-colors"
       >
@@ -194,8 +194,8 @@ function GameDetails() {
           {/* Rating */}
           {averageRating && (
             <div className="absolute top-4 right-4 flex items-center gap-1 px-3 py-1 bg-dark-900/80 rounded-full">
-              <Star className="h-4 w-4 text-yellow-400 fill-current" />
-              <span className="text-white font-medium">{averageRating}</span>
+              <Star className="h-4 w-4 text-price fill-current" />
+              <span className="text-dark-50 font-medium">{averageRating}</span>
             </div>
           )}
         </div>
@@ -203,10 +203,10 @@ function GameDetails() {
         <div className="p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
             <div className="flex-1">
-              <h1 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
+              <h1 className="text-3xl md:text-4xl font-display font-bold text-dark-50 mb-4">
                 {game.title}
               </h1>
-              
+
               <p className="text-dark-300 text-lg mb-6 leading-relaxed">
                 {game.description}
               </p>
@@ -215,7 +215,7 @@ function GameDetails() {
                 {game.developer && (
                   <div className="flex items-center gap-2">
                     <User className="h-4 w-4" />
-                    <span>Por <span className="text-white">{game.developer.name}</span></span>
+                    <span>Por <span className="text-dark-100">{game.developer.name}</span></span>
                   </div>
                 )}
                 <div className="flex items-center gap-2">
@@ -232,7 +232,7 @@ function GameDetails() {
             {/* Purchase Card */}
             <div className="md:w-72 flex-shrink-0">
               <div className="bg-dark-700/50 rounded-xl p-6 border border-dark-600">
-                <div className="text-3xl font-bold text-white mb-4">
+                <div className="text-3xl font-bold text-price mb-4">
                   {formatPrice(game.price)}
                 </div>
 
@@ -266,11 +266,11 @@ function GameDetails() {
       {/* Reviews Section */}
       <div className="mt-8">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-display font-bold text-white flex items-center gap-2">
+          <h2 className="text-2xl font-display font-bold text-dark-50 flex items-center gap-2">
             <MessageSquare className="h-6 w-6 text-primary-400" />
             Reviews
           </h2>
-          
+
           {owned && !showReviewForm && (
             <button
               onClick={() => {
@@ -310,12 +310,11 @@ function GameDetails() {
                       onClick={() => setReviewData({ ...reviewData, rating: star })}
                       className="p-2 transition-transform hover:scale-110"
                     >
-                      <Star 
-                        className={`h-8 w-8 ${
-                          star <= reviewData.rating 
-                            ? 'text-yellow-400 fill-current' 
-                            : 'text-dark-500'
-                        }`} 
+                      <Star
+                        className={`h-8 w-8 ${star <= reviewData.rating
+                          ? 'text-price fill-current'
+                          : 'text-dark-500'
+                          }`}
                       />
                     </button>
                   ))}
@@ -389,7 +388,7 @@ function GameDetails() {
                       </span>
                     </div>
                     <div>
-                      <p className="text-white font-medium">{review.user?.name || 'Usuário'}</p>
+                      <p className="text-dark-100 font-medium">{review.user?.name || 'Usuário'}</p>
                       <p className="text-dark-500 text-sm">
                         {new Date(review.created_at).toLocaleDateString('pt-BR')}
                       </p>
@@ -397,13 +396,12 @@ function GameDetails() {
                   </div>
                   <div className="flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((star) => (
-                      <Star 
+                      <Star
                         key={star}
-                        className={`h-4 w-4 ${
-                          star <= review.rating 
-                            ? 'text-yellow-400 fill-current' 
-                            : 'text-dark-600'
-                        }`} 
+                        className={`h-4 w-4 ${star <= review.rating
+                          ? 'text-price fill-current'
+                          : 'text-dark-600'
+                          }`}
                       />
                     ))}
                   </div>

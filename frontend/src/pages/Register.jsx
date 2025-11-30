@@ -14,7 +14,7 @@ function Register() {
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  
+
   const { register } = useAuth()
   const navigate = useNavigate()
 
@@ -46,9 +46,9 @@ function Register() {
       toast.success(`Bem-vindo à IndieGameStore, ${user.name}!`)
       navigate('/')
     } catch (err) {
-      const message = err.response?.data?.message || 
-                     err.response?.data?.errors?.join(', ') ||
-                     'Erro ao criar conta'
+      const message = err.response?.data?.message ||
+        err.response?.data?.errors?.join(', ') ||
+        'Erro ao criar conta'
       setError(message)
       toast.error(message)
     } finally {
@@ -57,15 +57,15 @@ function Register() {
   }
 
   const roles = [
-    { 
-      value: 'gamer', 
-      label: 'Gamer', 
+    {
+      value: 'gamer',
+      label: 'Gamer',
       description: 'Compre e jogue os melhores jogos indie',
       color: 'text-green-400 border-green-400/30 bg-green-400/10'
     },
-    { 
-      value: 'developer', 
-      label: 'Desenvolvedor', 
+    {
+      value: 'developer',
+      label: 'Desenvolvedor',
       description: 'Publique e venda seus jogos',
       color: 'text-accent-400 border-accent-400/30 bg-accent-400/10'
     }
@@ -78,7 +78,7 @@ function Register() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent-600/20 mb-4">
             <UserPlus className="h-8 w-8 text-accent-500" />
           </div>
-          <h1 className="text-3xl font-display font-bold text-white">
+          <h1 className="text-3xl font-display font-bold text-dark-50">
             Criar sua conta
           </h1>
           <p className="text-dark-400 mt-2">
@@ -104,14 +104,13 @@ function Register() {
                     key={role.value}
                     type="button"
                     onClick={() => setFormData({ ...formData, role: role.value })}
-                    className={`p-4 rounded-lg border-2 transition-all text-left ${
-                      formData.role === role.value 
-                        ? role.color 
+                    className={`p-4 rounded-lg border-2 transition-all text-left ${formData.role === role.value
+                        ? role.color
                         : 'border-dark-600 bg-dark-700/50 hover:border-dark-500'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className={`font-medium ${formData.role === role.value ? '' : 'text-white'}`}>
+                      <span className={`font-medium ${formData.role === role.value ? '' : 'text-dark-100'}`}>
                         {role.label}
                       </span>
                       {formData.role === role.value && (

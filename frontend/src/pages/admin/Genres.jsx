@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import api from '../../services/api'
-import { 
-  Tag, 
-  Plus, 
-  Edit3, 
-  Trash2, 
+import {
+  Tag,
+  Plus,
+  Edit3,
+  Trash2,
   X,
   Save,
   Loader2,
@@ -17,13 +17,13 @@ function AdminGenres() {
   const [genres, setGenres] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
-  
+
   // Modal state
   const [showModal, setShowModal] = useState(false)
   const [editingGenre, setEditingGenre] = useState(null)
   const [formData, setFormData] = useState({ name: '', description: '' })
   const [saving, setSaving] = useState(false)
-  
+
   // Delete confirmation
   const [deleteId, setDeleteId] = useState(null)
 
@@ -75,9 +75,9 @@ function AdminGenres() {
       }
       closeModal()
     } catch (error) {
-      const message = error.response?.data?.message || 
-                     error.response?.data?.errors?.join(', ') ||
-                     'Erro ao salvar gênero'
+      const message = error.response?.data?.message ||
+        error.response?.data?.errors?.join(', ') ||
+        'Erro ao salvar gênero'
       toast.error(message)
     } finally {
       setSaving(false)
@@ -118,8 +118,8 @@ function AdminGenres() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-display font-bold text-white flex items-center gap-3">
-            <Tag className="h-8 w-8 text-yellow-400" />
+          <h1 className="text-3xl font-display font-bold text-dark-50 flex items-center gap-3">
+            <Tag className="h-8 w-8 text-price" />
             Gerenciar Gêneros
           </h1>
           <p className="text-dark-400 mt-1">
@@ -160,8 +160,8 @@ function AdminGenres() {
             <div key={genre.id} className="card p-4">
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <Tag className="h-5 w-5 text-yellow-400" />
-                  <h3 className="font-semibold text-white">{genre.name}</h3>
+                  <Tag className="h-5 w-5 text-price" />
+                  <h3 className="font-semibold text-dark-50">{genre.name}</h3>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
@@ -223,7 +223,7 @@ function AdminGenres() {
               <X className="h-5 w-5" />
             </button>
 
-            <h2 className="text-xl font-semibold text-white mb-6">
+            <h2 className="text-xl font-semibold text-dark-50 mb-6">
               {editingGenre ? 'Editar Gênero' : 'Novo Gênero'}
             </h2>
 

@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 import api from '../../services/api'
 import { formatPrice, getPriceValue } from '../../utils/format'
-import { 
-  Gamepad2, 
-  Plus, 
-  TrendingUp, 
-  DollarSign, 
+import {
+  Gamepad2,
+  Plus,
+  TrendingUp,
+  DollarSign,
   Package,
   Star,
   Loader2,
@@ -37,7 +37,7 @@ function DeveloperDashboard() {
       const gamesData = data.games || data || []
       const myGames = gamesData.filter(game => game.developer?.id === user.id)
       setGames(myGames)
-      
+
       // Calculate stats
       const totalRevenue = myGames.reduce((acc, game) => {
         // Simulated sales count based on game age
@@ -45,7 +45,7 @@ function DeveloperDashboard() {
         const estimatedSales = Math.floor(Math.random() * 50 + 10)
         return acc + (getPriceValue(game.price) * estimatedSales)
       }, 0)
-      
+
       setStats({
         totalGames: myGames.length,
         totalRevenue: totalRevenue,
@@ -72,7 +72,7 @@ function DeveloperDashboard() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-display font-bold text-white">
+          <h1 className="text-3xl font-display font-bold text-dark-50">
             Dashboard do Desenvolvedor
           </h1>
           <p className="text-dark-400 mt-1">
@@ -92,19 +92,19 @@ function DeveloperDashboard() {
             <span className="text-dark-400 text-sm">Jogos Publicados</span>
             <Package className="h-5 w-5 text-primary-400" />
           </div>
-          <div className="text-3xl font-bold text-white">{stats.totalGames}</div>
+          <div className="text-3xl font-bold text-dark-50">{stats.totalGames}</div>
         </div>
-        
+
         <div className="card p-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-dark-400 text-sm">Receita Total</span>
-            <DollarSign className="h-5 w-5 text-green-400" />
+            <DollarSign className="h-5 w-5 text-price" />
           </div>
-          <div className="text-3xl font-bold text-green-400">
+          <div className="text-3xl font-bold text-price">
             R$ {stats.totalRevenue.toFixed(2)}
           </div>
         </div>
-        
+
         <div className="card p-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-dark-400 text-sm">Vendas Totais</span>
@@ -112,13 +112,13 @@ function DeveloperDashboard() {
           </div>
           <div className="text-3xl font-bold text-accent-400">{stats.totalSales}</div>
         </div>
-        
+
         <div className="card p-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-dark-400 text-sm">Avaliação Média</span>
-            <Star className="h-5 w-5 text-yellow-400" />
+            <Star className="h-5 w-5 text-price" />
           </div>
-          <div className="text-3xl font-bold text-yellow-400 flex items-center gap-1">
+          <div className="text-3xl font-bold text-price flex items-center gap-1">
             {stats.avgRating}
             <Star className="h-6 w-6 fill-current" />
           </div>
@@ -128,7 +128,7 @@ function DeveloperDashboard() {
       {/* Recent Games */}
       <div className="card p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-semibold text-white">Meus Jogos</h2>
+          <h2 className="text-xl font-semibold text-dark-50">Meus Jogos</h2>
           <Link to="/developer/games" className="text-primary-400 hover:text-primary-300 text-sm">
             Ver todos →
           </Link>
@@ -137,7 +137,7 @@ function DeveloperDashboard() {
         {games.length === 0 ? (
           <div className="text-center py-12">
             <Gamepad2 className="h-16 w-16 text-dark-500 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-white mb-2">
+            <h3 className="text-lg font-medium text-dark-50 mb-2">
               Nenhum jogo publicado ainda
             </h3>
             <p className="text-dark-400 mb-6">
@@ -168,14 +168,14 @@ function DeveloperDashboard() {
                         <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-600/20 to-accent-600/20 flex items-center justify-center">
                           <Gamepad2 className="h-5 w-5 text-primary-400" />
                         </div>
-                        <span className="text-white font-medium">{game.title}</span>
+                        <span className="text-dark-100 font-medium">{game.title}</span>
                       </div>
                     </td>
                     <td className="py-4">
                       <span className="text-dark-300">{game.genre?.name || '-'}</span>
                     </td>
                     <td className="py-4">
-                      <span className="text-green-400 font-medium">
+                      <span className="text-price font-medium">
                         {formatPrice(game.price)}
                       </span>
                     </td>
@@ -185,7 +185,7 @@ function DeveloperDashboard() {
                       </span>
                     </td>
                     <td className="py-4">
-                      <Link 
+                      <Link
                         to={`/games/${game.id}`}
                         className="text-primary-400 hover:text-primary-300"
                       >

@@ -9,11 +9,11 @@ function Login() {
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  
+
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  
+
   const from = location.state?.from?.pathname || '/'
 
   const handleSubmit = async (e) => {
@@ -41,7 +41,7 @@ function Login() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-600/20 mb-4">
             <LogIn className="h-8 w-8 text-primary-500" />
           </div>
-          <h1 className="text-3xl font-display font-bold text-white">
+          <h1 className="text-3xl font-display font-bold text-dark-50">
             Entrar na sua conta
           </h1>
           <p className="text-dark-400 mt-2">

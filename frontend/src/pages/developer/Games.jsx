@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 import api from '../../services/api'
 import { formatPrice } from '../../utils/format'
-import { 
-  Gamepad2, 
-  Plus, 
-  Edit3, 
-  Trash2, 
+import {
+  Gamepad2,
+  Plus,
+  Edit3,
+  Trash2,
   Eye,
   Search,
   Loader2,
@@ -70,7 +70,7 @@ function DeveloperGames() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-display font-bold text-white flex items-center gap-3">
+          <h1 className="text-3xl font-display font-bold text-dark-50 flex items-center gap-3">
             <Gamepad2 className="h-8 w-8 text-primary-400" />
             Meus Jogos
           </h1>
@@ -102,7 +102,7 @@ function DeveloperGames() {
       {games.length === 0 ? (
         <div className="card p-12 text-center">
           <Gamepad2 className="h-16 w-16 text-dark-500 mx-auto mb-4" />
-          <h2 className="text-xl font-semibold text-white mb-2">
+          <h2 className="text-xl font-semibold text-dark-50 mb-2">
             Nenhum jogo publicado ainda
           </h2>
           <p className="text-dark-400 mb-6">
@@ -126,13 +126,13 @@ function DeveloperGames() {
                 <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-primary-600/20 to-accent-600/20 flex items-center justify-center flex-shrink-0">
                   <Gamepad2 className="h-10 w-10 text-primary-400" />
                 </div>
-                
+
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-semibold text-white truncate">{game.title}</h3>
+                  <h3 className="text-lg font-semibold text-dark-50 truncate">{game.title}</h3>
                   <p className="text-dark-400 text-sm line-clamp-1">{game.description}</p>
                   <div className="flex items-center gap-4 mt-2 text-sm">
                     <span className="text-primary-400">{game.genre?.name}</span>
-                    <span className="text-green-400 font-medium">
+                    <span className="text-price font-medium">
                       {formatPrice(game.price)}
                     </span>
                     <span className="text-dark-500">
@@ -140,16 +140,16 @@ function DeveloperGames() {
                     </span>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <Link 
+                  <Link
                     to={`/games/${game.id}`}
                     className="p-2 text-dark-400 hover:text-primary-400 hover:bg-dark-700 rounded-lg transition-colors"
                     title="Ver página"
                   >
                     <Eye className="h-5 w-5" />
                   </Link>
-                  <Link 
+                  <Link
                     to={`/developer/games/${game.id}/edit`}
                     className="p-2 text-dark-400 hover:text-accent-400 hover:bg-dark-700 rounded-lg transition-colors"
                     title="Editar"

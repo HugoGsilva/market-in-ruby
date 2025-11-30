@@ -5,9 +5,9 @@
 @layer base {
   body {
     @apply bg-dark-950 text-dark-100 font-sans antialiased;
-    background-image: 
-      radial-gradient(ellipse at top, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at bottom right, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+    background-image:
+      radial-gradient(ellipse at top, rgba(139, 90, 43, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(212, 165, 116, 0.05) 0%, transparent 50%);
     background-attachment: fixed;
   }
 }
@@ -16,81 +16,81 @@
   .btn {
     @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-900 disabled:opacity-50 disabled:cursor-not-allowed;
   }
-  
+
   .btn-primary {
     @apply btn bg-gradient-to-r from-primary-600 to-primary-500 text-white hover:from-primary-500 hover:to-primary-400 focus:ring-primary-500 shadow-lg shadow-primary-500/25;
   }
-  
+
   .btn-secondary {
     @apply btn bg-dark-700 text-dark-100 hover:bg-dark-600 focus:ring-dark-500 border border-dark-600;
   }
-  
+
   .btn-accent {
     @apply btn bg-gradient-to-r from-accent-600 to-accent-500 text-white hover:from-accent-500 hover:to-accent-400 focus:ring-accent-500 shadow-lg shadow-accent-500/25;
   }
-  
+
   .btn-danger {
     @apply btn bg-red-600 text-white hover:bg-red-500 focus:ring-red-500;
   }
-  
+
   .btn-outline {
     @apply btn border-2 border-primary-500 text-primary-400 hover:bg-primary-500 hover:text-white focus:ring-primary-500;
   }
-  
+
   .input {
     @apply w-full px-4 py-2 bg-dark-800/80 border border-dark-600 rounded-lg text-dark-100 placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all duration-200;
   }
-  
+
   .label {
     @apply block text-sm font-medium text-dark-300 mb-1;
   }
-  
+
   .card {
     @apply bg-dark-800/90 backdrop-blur-sm rounded-xl border border-dark-700/50 overflow-hidden transition-all duration-300 hover:border-primary-500/30;
   }
-  
+
   .card-hover {
     @apply card hover:transform hover:scale-[1.02] hover:shadow-xl hover:shadow-primary-500/10 hover:border-primary-500/50;
   }
-  
+
   .badge {
     @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
   }
-  
+
   .badge-primary {
     @apply badge bg-primary-500/20 text-primary-400 border border-primary-500/30;
   }
-  
+
   .badge-accent {
     @apply badge bg-accent-500/20 text-accent-400 border border-accent-500/30;
   }
-  
+
   .badge-success {
     @apply badge bg-green-500/20 text-green-400 border border-green-500/30;
   }
-  
+
   .badge-warning {
     @apply badge bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
   }
-  
+
   .badge-danger {
     @apply badge bg-red-500/20 text-red-400 border border-red-500/30;
   }
-  
+
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
-  
+
   .glass {
     @apply bg-dark-800/60 backdrop-blur-xl border border-dark-700/50;
   }
 
   .glow-primary {
-    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3), 0 0 40px rgba(16, 185, 129, 0.1);
+    box-shadow: 0 0 20px rgba(139, 90, 43, 0.3), 0 0 40px rgba(139, 90, 43, 0.1);
   }
 
   .glow-accent {
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3), 0 0 40px rgba(245, 158, 11, 0.1);
+    box-shadow: 0 0 20px rgba(212, 165, 116, 0.3), 0 0 40px rgba(212, 165, 116, 0.1);
   }
 }
 

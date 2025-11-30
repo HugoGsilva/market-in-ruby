@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import api from '../../services/api'
-import { 
-  Users, 
-  Search, 
-  Trash2, 
+import {
+  Users,
+  Search,
+  Trash2,
   Shield,
   AlertCircle,
   Loader2,
@@ -67,7 +67,7 @@ function AdminUsers() {
     const badges = {
       admin: { color: 'bg-red-500/20 text-red-400 border-red-500/30', label: 'Admin' },
       developer: { color: 'bg-accent-500/20 text-accent-400 border-accent-500/30', label: 'Developer' },
-      gamer: { color: 'bg-green-500/20 text-green-400 border-green-500/30', label: 'Gamer' }
+      gamer: { color: 'bg-primary-500/20 text-primary-400 border-primary-500/30', label: 'Gamer' }
     }
     return badges[role] || badges.gamer
   }
@@ -76,7 +76,7 @@ function AdminUsers() {
     const userName = user.name || ''
     const userEmail = user.email || ''
     const matchesSearch = userName.toLowerCase().includes(search.toLowerCase()) ||
-                         userEmail.toLowerCase().includes(search.toLowerCase())
+      userEmail.toLowerCase().includes(search.toLowerCase())
     const matchesRole = !roleFilter || user.role === roleFilter
     return matchesSearch && matchesRole
   })
@@ -93,7 +93,7 @@ function AdminUsers() {
     <div>
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-display font-bold text-white flex items-center gap-3">
+        <h1 className="text-3xl font-display font-bold text-dark-50 flex items-center gap-3">
           <Users className="h-8 w-8 text-primary-400" />
           Gerenciar Usuários
         </h1>
@@ -114,7 +114,7 @@ function AdminUsers() {
             className="input pl-10 w-full"
           />
         </div>
-        
+
         <div className="relative">
           <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-dark-400" />
           <select
@@ -163,7 +163,7 @@ function AdminUsers() {
                           </span>
                         </div>
                         <div>
-                          <p className="text-white font-medium">{user.name}</p>
+                          <p className="text-dark-100 font-medium">{user.name}</p>
                           {user.id === currentUser?.id && (
                             <span className="text-xs text-primary-400">(você)</span>
                           )}
@@ -222,7 +222,7 @@ function AdminUsers() {
                     <AlertCircle className="h-6 w-6 text-red-400" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-white mb-2">Excluir usuário?</h3>
+                    <h3 className="text-lg font-semibold text-dark-50 mb-2">Excluir usuário?</h3>
                     <p className="text-dark-400 text-sm mb-4">
                       Essa ação é permanente. O usuário "{users.find(u => u.id === deleteId)?.name}" será excluído.
                     </p>
@@ -264,7 +264,7 @@ function AdminUsers() {
           <div className="text-dark-400 text-sm">Desenvolvedores</div>
         </div>
         <div className="card p-4 text-center">
-          <div className="text-2xl font-bold text-green-400">
+          <div className="text-2xl font-bold text-primary-400">
             {users.filter(u => u.role === 'gamer').length}
           </div>
           <div className="text-dark-400 text-sm">Gamers</div>

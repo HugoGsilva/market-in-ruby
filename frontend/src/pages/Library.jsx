@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../services/api'
 import { formatPrice, getPriceValue } from '../utils/format'
-import { 
-  Library as LibraryIcon, 
-  Gamepad2, 
-  Star, 
-  Calendar, 
+import {
+  Library as LibraryIcon,
+  Gamepad2,
+  Star,
+  Calendar,
   Search,
   Grid,
   List,
@@ -53,7 +53,7 @@ function Library() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-display font-bold text-white flex items-center gap-3">
+          <h1 className="text-3xl font-display font-bold text-dark-50 flex items-center gap-3">
             <LibraryIcon className="h-8 w-8 text-primary-400" />
             Minha Biblioteca
           </h1>
@@ -79,21 +79,19 @@ function Library() {
           <div className="flex bg-dark-700 rounded-lg p-1">
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-2 rounded-md transition-colors ${
-                viewMode === 'grid' 
-                  ? 'bg-primary-600 text-white' 
-                  : 'text-dark-400 hover:text-white'
-              }`}
+              className={`p-2 rounded-md transition-colors ${viewMode === 'grid'
+                ? 'bg-primary-600 text-white'
+                : 'text-dark-400 hover:text-white'
+                }`}
             >
               <Grid className="h-5 w-5" />
             </button>
             <button
               onClick={() => setViewMode('list')}
-              className={`p-2 rounded-md transition-colors ${
-                viewMode === 'list' 
-                  ? 'bg-primary-600 text-white' 
-                  : 'text-dark-400 hover:text-white'
-              }`}
+              className={`p-2 rounded-md transition-colors ${viewMode === 'list'
+                ? 'bg-primary-600 text-white'
+                : 'text-dark-400 hover:text-white'
+                }`}
             >
               <List className="h-5 w-5" />
             </button>
@@ -105,7 +103,7 @@ function Library() {
       {entries.length === 0 ? (
         <div className="card p-12 text-center">
           <LibraryIcon className="h-16 w-16 text-dark-500 mx-auto mb-4" />
-          <h2 className="text-xl font-semibold text-white mb-2">
+          <h2 className="text-xl font-semibold text-dark-50 mb-2">
             Sua biblioteca está vazia
           </h2>
           <p className="text-dark-400 mb-6">
@@ -141,7 +139,7 @@ function Library() {
                 )}
               </div>
               <div className="p-4">
-                <h3 className="font-semibold text-white group-hover:text-primary-400 transition-colors truncate">
+                <h3 className="font-semibold text-dark-50 group-hover:text-primary-400 transition-colors truncate">
                   {entry.game?.title}
                 </h3>
                 <div className="flex items-center gap-2 mt-2 text-sm text-dark-400">
@@ -165,7 +163,7 @@ function Library() {
                 <Gamepad2 className="h-8 w-8 text-white/30" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="font-semibold text-white group-hover:text-primary-400 transition-colors truncate">
+                <h3 className="font-semibold text-dark-50 group-hover:text-primary-400 transition-colors truncate">
                   {entry.game?.title}
                 </h3>
                 <div className="flex items-center gap-4 mt-1 text-sm text-dark-400">
@@ -189,13 +187,13 @@ function Library() {
             <div className="text-dark-400 text-sm">Jogos na biblioteca</div>
           </div>
           <div className="card p-4 text-center">
-            <div className="text-3xl font-bold text-accent-400">
+            <div className="text-3xl font-bold text-price">
               R$ {entries.reduce((acc, e) => acc + getPriceValue(e.game?.price), 0).toFixed(2)}
             </div>
             <div className="text-dark-400 text-sm">Valor total investido</div>
           </div>
           <div className="card p-4 text-center">
-            <div className="text-3xl font-bold text-green-400">
+            <div className="text-3xl font-bold text-price">
               {new Set(entries.map(e => e.game?.genre?.name).filter(Boolean)).size}
             </div>
             <div className="text-dark-400 text-sm">Gêneros diferentes</div>

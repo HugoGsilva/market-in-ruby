@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../../services/api'
 import { formatPrice, getPriceValue } from '../../utils/format'
-import { 
+import {
   LayoutDashboard,
   Users,
   Gamepad2,
@@ -66,7 +66,7 @@ function AdminDashboard() {
     const badges = {
       admin: 'bg-red-500/20 text-red-400',
       developer: 'bg-accent-500/20 text-accent-400',
-      gamer: 'bg-green-500/20 text-green-400'
+      gamer: 'bg-green-500/20 text-price'
     }
     return badges[role] || badges.gamer
   }
@@ -83,7 +83,7 @@ function AdminDashboard() {
     <div>
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-display font-bold text-white flex items-center gap-3">
+        <h1 className="text-3xl font-display font-bold text-dark-50 flex items-center gap-3">
           <LayoutDashboard className="h-8 w-8 text-primary-400" />
           Painel Administrativo
         </h1>
@@ -99,9 +99,9 @@ function AdminDashboard() {
             <span className="text-dark-400 text-sm">Usuários</span>
             <Users className="h-5 w-5 text-primary-400" />
           </div>
-          <div className="text-3xl font-bold text-white">{stats.users}</div>
+          <div className="text-3xl font-bold text-dark-50">{stats.users}</div>
         </Link>
-        
+
         <Link to="/developer/games" className="card p-6 hover:ring-1 hover:ring-accent-500/50 transition-all">
           <div className="flex items-center justify-between mb-2">
             <span className="text-dark-400 text-sm">Jogos</span>
@@ -109,21 +109,21 @@ function AdminDashboard() {
           </div>
           <div className="text-3xl font-bold text-accent-400">{stats.games}</div>
         </Link>
-        
+
         <Link to="/admin/genres" className="card p-6 hover:ring-1 hover:ring-primary-500/50 transition-all">
           <div className="flex items-center justify-between mb-2">
             <span className="text-dark-400 text-sm">Gêneros</span>
-            <Tag className="h-5 w-5 text-yellow-400" />
+            <Tag className="h-5 w-5 text-price" />
           </div>
-          <div className="text-3xl font-bold text-yellow-400">{stats.genres}</div>
+          <div className="text-3xl font-bold text-price">{stats.genres}</div>
         </Link>
-        
+
         <div className="card p-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-dark-400 text-sm">Receita Total</span>
-            <DollarSign className="h-5 w-5 text-green-400" />
+            <DollarSign className="h-5 w-5 text-price" />
           </div>
-          <div className="text-3xl font-bold text-green-400">
+          <div className="text-3xl font-bold text-price">
             R$ {stats.revenue.toFixed(0)}
           </div>
         </div>
@@ -134,7 +134,7 @@ function AdminDashboard() {
         {/* Recent Users */}
         <div className="card p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+            <h2 className="text-lg font-semibold text-dark-50 flex items-center gap-2">
               <Users className="h-5 w-5 text-primary-400" />
               Usuários Recentes
             </h2>
@@ -142,7 +142,7 @@ function AdminDashboard() {
               Ver todos →
             </Link>
           </div>
-          
+
           <div className="space-y-3">
             {recentUsers.map((user) => (
               <div key={user.id} className="flex items-center justify-between py-2">
@@ -153,7 +153,7 @@ function AdminDashboard() {
                     </span>
                   </div>
                   <div>
-                    <p className="text-white font-medium">{user.name}</p>
+                    <p className="text-dark-100 font-medium">{user.name}</p>
                     <p className="text-dark-500 text-sm">{user.email}</p>
                   </div>
                 </div>
@@ -168,7 +168,7 @@ function AdminDashboard() {
         {/* Recent Games */}
         <div className="card p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+            <h2 className="text-lg font-semibold text-dark-50 flex items-center gap-2">
               <Gamepad2 className="h-5 w-5 text-accent-400" />
               Jogos Recentes
             </h2>
@@ -176,7 +176,7 @@ function AdminDashboard() {
               Ver loja →
             </Link>
           </div>
-          
+
           <div className="space-y-3">
             {recentGames.map((game) => (
               <div key={game.id} className="flex items-center justify-between py-2">
@@ -185,11 +185,11 @@ function AdminDashboard() {
                     <Gamepad2 className="h-5 w-5 text-primary-400" />
                   </div>
                   <div>
-                    <p className="text-white font-medium">{game.title}</p>
+                    <p className="text-dark-100 font-medium">{game.title}</p>
                     <p className="text-dark-500 text-sm">{game.genre?.name}</p>
                   </div>
                 </div>
-                <span className="text-green-400 font-medium">
+                <span className="text-price font-medium">
                   {formatPrice(game.price)}
                 </span>
               </div>
@@ -200,7 +200,7 @@ function AdminDashboard() {
 
       {/* Quick Actions */}
       <div className="mt-8 card p-6">
-        <h2 className="text-lg font-semibold text-white mb-4">Ações Rápidas</h2>
+        <h2 className="text-lg font-semibold text-dark-50 mb-4">Ações Rápidas</h2>
         <div className="flex flex-wrap gap-3">
           <Link to="/admin/users" className="btn-secondary">
             <Users className="h-4 w-4 mr-2" />
@@ -210,9 +210,9 @@ function AdminDashboard() {
             <Tag className="h-4 w-4 mr-2" />
             Gerenciar Gêneros
           </Link>
-          <a 
-            href="http://localhost:3000/api-docs" 
-            target="_blank" 
+          <a
+            href="http://localhost:3000/api-docs"
+            target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary"
           >

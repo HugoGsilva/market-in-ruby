@@ -7,47 +7,53 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Verde Esmeralda - Cor primária
+        // Marrom Café - Cor primária (#8b5a2b)
         primary: {
-          50: '#ecfdf5',
-          100: '#d1fae5',
-          200: '#a7f3d0',
-          300: '#6ee7b7',
-          400: '#34d399',
-          500: '#10b981',
-          600: '#059669',
-          700: '#047857',
-          800: '#065f46',
-          900: '#064e3b',
-          950: '#022c22',
+          50: '#fbf7f4',
+          100: '#f5ede6',
+          200: '#ebdccf',
+          300: '#dec2ad',
+          400: '#ce9f82',
+          500: '#8b5a2b',
+          600: '#7d4d25',
+          700: '#663d1e',
+          800: '#52311a',
+          900: '#402716',
+          950: '#24150b',
         },
-        // Âmbar/Dourado - Cor de destaque
+        // Caramelo - Destaque secundário (#d4a574)
         accent: {
-          50: '#fffbeb',
-          100: '#fef3c7',
-          200: '#fde68a',
-          300: '#fcd34d',
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
-          700: '#b45309',
-          800: '#92400e',
-          900: '#78350f',
-          950: '#451a03',
+          50: '#fdf9f5',
+          100: '#faefe6',
+          200: '#f4decb',
+          300: '#ecc6a5',
+          400: '#e2a979',
+          500: '#d4a574',
+          600: '#c58a56',
+          700: '#a36d40',
+          800: '#855837',
+          900: '#6b4830',
+          950: '#3a2517',
         },
-        // Tons escuros com leve tom esverdeado
+        // Bege Claro/Marrom - Fundo e Cards (Invertido para Light Mode)
         dark: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#6b7280',
-          500: '#4b5563',
-          600: '#374151',
-          700: '#1f2937',
-          800: '#111827',
-          900: '#0d1117',
-          950: '#010409',
+          50: '#3d2b1f', // Títulos/Destaques (Marrom Café)
+          100: '#4a3728', // Texto Principal (Marrom Escuro)
+          200: '#5d4a3b',
+          300: '#705d4e',
+          400: '#6b5344', // Texto Secundário (Marrom Médio)
+          500: '#a8998e',
+          600: '#c4b9b0',
+          700: '#e6e2dd', // Bordas
+          800: '#fffdf9', // Cards (Off-white)
+          900: '#e8e4de', // Detalhes/Bordas
+          950: '#f5f0eb', // Fundo (Bege Claro)
+        },
+        // Mel - Destaque/Preços (#e8b86d)
+        price: {
+          DEFAULT: '#e8b86d',
+          500: '#e8b86d',
+          600: '#d6a255', // Darker for hover
         }
       },
       fontFamily: {
@@ -56,7 +62,7 @@ export default {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'hero-pattern': 'linear-gradient(to bottom right, rgba(16, 185, 129, 0.1), rgba(245, 158, 11, 0.05))',
+        'hero-pattern': 'linear-gradient(to bottom right, rgba(45, 212, 168, 0.1), rgba(251, 191, 36, 0.05))',
       },
     },
   },

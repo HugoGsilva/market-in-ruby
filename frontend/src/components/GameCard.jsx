@@ -26,11 +26,10 @@ function GameCard({ game }) {
         <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60" />
         {/* Price Badge */}
         <div className="absolute top-2 right-2">
-          <span className={`px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm ${
-            formatPrice(game.price) === 'Grátis' 
-              ? 'bg-primary-500/90 text-white shadow-lg shadow-primary-500/30' 
-              : 'bg-dark-900/90 text-white border border-dark-700'
-          }`}>
+          <span className={`px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm ${formatPrice(game.price) === 'Grátis'
+            ? 'bg-primary-500/90 text-white shadow-lg shadow-primary-500/30'
+            : 'bg-dark-900/90 text-price border border-dark-700'
+            }`}>
             {formatPrice(game.price)}
           </span>
         </div>
@@ -38,10 +37,10 @@ function GameCard({ game }) {
 
       {/* Game Info */}
       <div className="p-4">
-        <h3 className="font-semibold text-white group-hover:text-primary-400 transition-colors line-clamp-1">
+        <h3 className="font-semibold text-dark-50 group-hover:text-primary-400 transition-colors line-clamp-1">
           {game.title}
         </h3>
-        
+
         <div className="flex items-center mt-2 text-sm text-dark-400">
           <User className="h-4 w-4 mr-1" />
           <span className="line-clamp-1">{game.developer?.name || 'Desenvolvedor'}</span>
@@ -51,7 +50,7 @@ function GameCard({ game }) {
           <span className="badge-primary">
             {game.genre?.name || 'Sem gênero'}
           </span>
-          
+
           {rating && (
             <div className="flex items-center text-accent-400">
               <Star className="h-4 w-4 fill-current" />
