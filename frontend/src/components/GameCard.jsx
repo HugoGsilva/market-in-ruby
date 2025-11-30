@@ -13,6 +13,8 @@ function GameCard({ game }) {
 
   const rating = getAverageRating()
 
+  if (!game || !game.id) return null
+
   return (
     <Link to={`/games/${game.id}`} className="card-hover group">
       {/* Game Image Placeholder */}

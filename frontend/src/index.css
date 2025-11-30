@@ -2,13 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+
 @layer base {
+  :root {
+    /* Light Mode (Forest Calm) */
+    --color-bg: 245 240 235;
+    --color-card: 255 253 249;
+    --color-border: 230 226 221;
+    --color-text-main: 74 55 40;
+    --color-text-muted: 107 83 68;
+    --color-text-title: 61 43 31;
+  }
+
+  .dark {
+    /* Dark Mode */
+    --color-bg: 18 18 18;
+    --color-card: 30 30 30;
+    --color-border: 45 45 45;
+    --color-text-main: 224 224 224;
+    --color-text-muted: 160 160 160;
+    --color-text-title: 255 255 255;
+  }
+
   body {
-    @apply bg-dark-950 text-dark-100 font-sans antialiased;
-    background-image:
-      radial-gradient(ellipse at top, rgba(139, 90, 43, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at bottom right, rgba(212, 165, 116, 0.05) 0%, transparent 50%);
-    background-attachment: fixed;
+    @apply bg-dark-950 text-dark-100 font-sans antialiased transition-colors duration-300;
+    background-image: none;
   }
 }
 

@@ -4,6 +4,7 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -35,19 +36,19 @@ export default {
           900: '#6b4830',
           950: '#3a2517',
         },
-        // Bege Claro/Marrom - Fundo e Cards (Invertido para Light Mode)
+        // Cores Dinâmicas (Light/Dark Mode)
         dark: {
-          50: '#3d2b1f', // Títulos/Destaques (Marrom Café)
-          100: '#4a3728', // Texto Principal (Marrom Escuro)
+          50: 'rgb(var(--color-text-title) / <alpha-value>)', // Títulos
+          100: 'rgb(var(--color-text-main) / <alpha-value>)', // Texto Principal
           200: '#5d4a3b',
           300: '#705d4e',
-          400: '#6b5344', // Texto Secundário (Marrom Médio)
+          400: 'rgb(var(--color-text-muted) / <alpha-value>)', // Texto Secundário
           500: '#a8998e',
           600: '#c4b9b0',
-          700: '#e6e2dd', // Bordas
-          800: '#fffdf9', // Cards (Off-white)
-          900: '#e8e4de', // Detalhes/Bordas
-          950: '#f5f0eb', // Fundo (Bege Claro)
+          700: 'rgb(var(--color-border) / <alpha-value>)', // Bordas
+          800: 'rgb(var(--color-card) / <alpha-value>)', // Cards
+          900: '#e8e4de',
+          950: 'rgb(var(--color-bg) / <alpha-value>)', // Fundo
         },
         // Mel - Destaque/Preços (#e8b86d)
         price: {

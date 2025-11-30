@@ -39,6 +39,7 @@ function GameDetails() {
   const [submittingReview, setSubmittingReview] = useState(false)
 
   useEffect(() => {
+    if (!id || id === 'undefined') return
     fetchGame()
     fetchReviews()
     if (isAuthenticated) {

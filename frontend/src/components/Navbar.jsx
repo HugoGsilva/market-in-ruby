@@ -1,20 +1,24 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
-import { 
-  Gamepad2, 
-  User, 
-  LogOut, 
-  Menu, 
-  X, 
-  Library, 
+import { useTheme } from '../contexts/ThemeContext'
+import {
+  Gamepad2,
+  User,
+  LogOut,
+  Menu,
+  X,
+  Library,
   LayoutDashboard,
   Shield,
-  ChevronDown
+  ChevronDown,
+  Sun,
+  Moon
 } from 'lucide-react'
 
 function Navbar() {
   const { isAuthenticated, user, logout, isAdmin, isDeveloper } = useAuth()
+  const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
@@ -40,7 +44,7 @@ function Navbar() {
   }
 
   return (
-    <nav className="glass sticky top-0 z-50 border-b border-primary-500/20">
+    <nav className="glass sticky top-0 z-50 border-b border-primary-500/20 transition-colors duration-300">
       <div className="container-custom">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -56,26 +60,35 @@ function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-4">
-            <Link to="/" className="text-dark-300 hover:text-white transition-colors px-3 py-2">
+            {/* Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg text-dark-300 hover:text-dark-50 hover:bg-dark-700/50 transition-colors"
+              title={theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
+            >
+              {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
+
+            <Link to="/" className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2">
               Jogos
             </Link>
-            
+
             {isAuthenticated ? (
               <>
-                <Link to="/library" className="text-dark-300 hover:text-white transition-colors px-3 py-2 flex items-center">
+                <Link to="/library" className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 flex items-center">
                   <Library className="h-4 w-4 mr-1" />
                   Biblioteca
                 </Link>
-                
+
                 {isDeveloper && (
-                  <Link to="/developer" className="text-dark-300 hover:text-white transition-colors px-3 py-2 flex items-center">
+                  <Link to="/developer" className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 flex items-center">
                     <LayoutDashboard className="h-4 w-4 mr-1" />
                     Developer
                   </Link>
                 )}
-                
+
                 {isAdmin && (
-                  <Link to="/admin" className="text-dark-300 hover:text-white transition-colors px-3 py-2 flex items-center">
+                  <Link to="/admin" className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 flex items-center">
                     <Shield className="h-4 w-4 mr-1" />
                     Admin
                   </Link>
@@ -85,7 +98,7 @@ function Navbar() {
                 <div className="relative">
                   <button
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="flex items-center space-x-2 text-dark-300 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-dark-700/50"
+                    className="flex items-center space-x-2 text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 rounded-lg hover:bg-dark-700/50"
                   >
                     <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center ring-2 ring-primary-500/30">
                       <span className="text-sm font-medium text-white">
@@ -102,14 +115,14 @@ function Navbar() {
                       <Link
                         to="/profile"
                         onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center px-4 py-2 text-dark-300 hover:text-white hover:bg-dark-700 transition-colors"
+                        className="flex items-center px-4 py-2 text-dark-300 hover:text-dark-50 hover:bg-dark-700 transition-colors"
                       >
                         <User className="h-4 w-4 mr-2" />
                         Perfil
                       </Link>
                       <button
                         onClick={handleLogout}
-                        className="flex items-center w-full px-4 py-2 text-dark-300 hover:text-white hover:bg-dark-700 transition-colors"
+                        className="flex items-center w-full px-4 py-2 text-dark-300 hover:text-dark-50 hover:bg-dark-700 transition-colors"
                       >
                         <LogOut className="h-4 w-4 mr-2" />
                         Sair
@@ -133,7 +146,7 @@ function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-dark-300 hover:text-white"
+            className="md:hidden p-2 text-dark-300 hover:text-dark-50"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -143,62 +156,73 @@ function Navbar() {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-dark-700">
             <div className="flex flex-col space-y-2">
-              <Link 
-                to="/" 
+              <Link
+                to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-dark-300 hover:text-white transition-colors px-3 py-2"
+                className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2"
               >
                 Jogos
               </Link>
-              
+
+              <button
+                onClick={() => {
+                  toggleTheme()
+                  setMobileMenuOpen(false)
+                }}
+                className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 flex items-center text-left"
+              >
+                {theme === 'dark' ? <Sun className="h-4 w-4 mr-2" /> : <Moon className="h-4 w-4 mr-2" />}
+                {theme === 'dark' ? 'Tema Claro' : 'Tema Escuro'}
+              </button>
+
               {isAuthenticated ? (
                 <>
-                  <Link 
-                    to="/library" 
+                  <Link
+                    to="/library"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="text-dark-300 hover:text-white transition-colors px-3 py-2 flex items-center"
+                    className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 flex items-center"
                   >
                     <Library className="h-4 w-4 mr-2" />
                     Biblioteca
                   </Link>
-                  
+
                   {isDeveloper && (
-                    <Link 
-                      to="/developer" 
+                    <Link
+                      to="/developer"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="text-dark-300 hover:text-white transition-colors px-3 py-2 flex items-center"
+                      className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 flex items-center"
                     >
                       <LayoutDashboard className="h-4 w-4 mr-2" />
                       Developer
                     </Link>
                   )}
-                  
+
                   {isAdmin && (
-                    <Link 
-                      to="/admin" 
+                    <Link
+                      to="/admin"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="text-dark-300 hover:text-white transition-colors px-3 py-2 flex items-center"
+                      className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 flex items-center"
                     >
                       <Shield className="h-4 w-4 mr-2" />
                       Admin
                     </Link>
                   )}
-                  
-                  <Link 
-                    to="/profile" 
+
+                  <Link
+                    to="/profile"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="text-dark-300 hover:text-white transition-colors px-3 py-2 flex items-center"
+                    className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 flex items-center"
                   >
                     <User className="h-4 w-4 mr-2" />
                     Perfil
                   </Link>
-                  
+
                   <button
                     onClick={() => {
                       handleLogout()
                       setMobileMenuOpen(false)
                     }}
-                    className="text-dark-300 hover:text-white transition-colors px-3 py-2 flex items-center text-left"
+                    className="text-dark-300 hover:text-dark-50 transition-colors px-3 py-2 flex items-center text-left"
                   >
                     <LogOut className="h-4 w-4 mr-2" />
                     Sair
@@ -206,15 +230,15 @@ function Navbar() {
                 </>
               ) : (
                 <div className="flex flex-col space-y-2 pt-2">
-                  <Link 
-                    to="/login" 
+                  <Link
+                    to="/login"
                     onClick={() => setMobileMenuOpen(false)}
                     className="btn-secondary text-center"
                   >
                     Entrar
                   </Link>
-                  <Link 
-                    to="/register" 
+                  <Link
+                    to="/register"
                     onClick={() => setMobileMenuOpen(false)}
                     className="btn-primary text-center"
                   >

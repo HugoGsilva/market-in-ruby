@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:3000'
 
 const api = axios.create({
   baseURL: `${API_URL}/api/v1`,
@@ -41,79 +41,79 @@ api.interceptors.response.use(
 
 // Auth API
 export const authAPI = {
-  login: (email, password) => 
+  login: (email, password) =>
     api.post('/auth/login', { auth: { email, password } }),
-  
-  register: (userData) => 
+
+  register: (userData) =>
     api.post('/users', { user: userData }),
 }
 
 // Users API
 export const usersAPI = {
-  delete: (id) => 
+  delete: (id) =>
     api.delete(`/users/${id}`),
-  
-  getAll: () => 
+
+  getAll: () =>
     api.get('/users'),
 }
 
 // Games API
 export const gamesAPI = {
-  getAll: (params = {}) => 
+  getAll: (params = {}) =>
     api.get('/games', { params }),
-  
-  getOne: (id) => 
+
+  getOne: (id) =>
     api.get(`/games/${id}`),
-  
-  create: (gameData) => 
+
+  create: (gameData) =>
     api.post('/games', { game: gameData }),
-  
-  update: (id, gameData) => 
+
+  update: (id, gameData) =>
     api.patch(`/games/${id}`, { game: gameData }),
-  
-  delete: (id) => 
+
+  delete: (id) =>
     api.delete(`/games/${id}`),
 }
 
 // Genres API
 export const genresAPI = {
-  getAll: () => 
+  getAll: () =>
     api.get('/genres'),
-  
-  getOne: (id) => 
+
+  getOne: (id) =>
     api.get(`/genres/${id}`),
-  
-  create: (genreData) => 
+
+  create: (genreData) =>
     api.post('/genres', { genre: genreData }),
-  
-  update: (id, genreData) => 
+
+  update: (id, genreData) =>
     api.patch(`/genres/${id}`, { genre: genreData }),
-  
-  delete: (id) => 
+
+  delete: (id) =>
     api.delete(`/genres/${id}`),
 }
 
 // Reviews API
 export const reviewsAPI = {
-  getByGame: (gameId, params = {}) => 
+  getByGame: (gameId, params = {}) =>
     api.get(`/games/${gameId}/reviews`, { params }),
-  
-  create: (gameId, reviewData) => 
+
+  create: (gameId, reviewData) =>
     api.post(`/games/${gameId}/reviews`, { review: reviewData }),
-  
-  update: (id, reviewData) => 
+
+  update: (id, reviewData) =>
     api.patch(`/reviews/${id}`, { review: reviewData }),
-  
-  delete: (id) => 
+
+  delete: (id) =>
     api.delete(`/reviews/${id}`),
 }
 
 // Library API
 export const libraryAPI = {
-  getAll: (params = {}) => 
+  getAll: (params = {}) =>
     api.get('/library_entries', { params }),
-  
-  purchase: (gameId) => 
+
+  purchase: (gameId) =>
     api.post('/library_entries', { library_entry: { game_id: gameId } }),
 }
 
