@@ -127,7 +127,7 @@ RSpec.describe Api::V1::GenresController, type: :controller do
       expect(response).to have_http_status(:unauthorized)
     end
 
-    it "returns 422 for duplicate genre name" do
+    it "returns 409 for duplicate genre name" do
       property_of {
         name = "Dup_#{Rantly { sized(8) { string(:alpha) } }}"
         name
@@ -143,9 +143,9 @@ RSpec.describe Api::V1::GenresController, type: :controller do
 
         post :create, params: { genre: { name: name, description: "New" } }, format: :json
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:conflict)
         json = JSON.parse(response.body)
-        expect(json["details"]).to include(a_string_matching(/name/i))
+        expect(json["message"]).to include("already exists")
 
         # Cleanup
         existing.delete

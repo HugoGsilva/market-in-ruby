@@ -4,6 +4,15 @@ require "rails_helper"
 require "rantly/rspec_extensions"
 
 RSpec.describe "Pagination", type: :controller do
+  # Clean up database before each test to ensure accurate counts
+  before(:each) do
+    Review.delete_all
+    LibraryEntry.delete_all
+    Game.delete_all
+    Genre.delete_all
+    User.delete_all
+  end
+
   # Helper to create a game with all dependencies
   def create_game_with_deps(title:, published: true)
     developer = User.create!(
