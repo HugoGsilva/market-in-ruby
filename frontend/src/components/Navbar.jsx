@@ -40,13 +40,16 @@ function Navbar() {
   }
 
   return (
-    <nav className="glass sticky top-0 z-50 border-b border-dark-700">
+    <nav className="glass sticky top-0 z-50 border-b border-primary-500/20">
       <div className="container-custom">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2 group">
-            <Gamepad2 className="h-8 w-8 text-primary-500 group-hover:text-primary-400 transition-colors" />
-            <span className="font-display font-bold text-xl text-white group-hover:text-primary-400 transition-colors">
+            <div className="relative">
+              <Gamepad2 className="h-8 w-8 text-primary-400 group-hover:text-primary-300 transition-colors" />
+              <div className="absolute inset-0 bg-primary-400/20 blur-xl group-hover:bg-primary-300/30 transition-colors rounded-full" />
+            </div>
+            <span className="font-display font-bold text-xl bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent">
               IndieGameStore
             </span>
           </Link>
@@ -82,9 +85,9 @@ function Navbar() {
                 <div className="relative">
                   <button
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="flex items-center space-x-2 text-dark-300 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-dark-700"
+                    className="flex items-center space-x-2 text-dark-300 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-dark-700/50"
                   >
-                    <div className="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center ring-2 ring-primary-500/30">
                       <span className="text-sm font-medium text-white">
                         {user?.name?.charAt(0).toUpperCase()}
                       </span>
@@ -95,7 +98,7 @@ function Navbar() {
                   </button>
 
                   {userMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-48 bg-dark-800 rounded-lg shadow-lg border border-dark-700 py-1">
+                    <div className="absolute right-0 mt-2 w-48 bg-dark-800/95 backdrop-blur-lg rounded-lg shadow-lg border border-primary-500/20 py-1">
                       <Link
                         to="/profile"
                         onClick={() => setUserMenuOpen(false)}

@@ -16,18 +16,20 @@ function GameCard({ game }) {
   return (
     <Link to={`/games/${game.id}`} className="card-hover group">
       {/* Game Image Placeholder */}
-      <div className="aspect-video bg-gradient-to-br from-primary-600/20 to-accent-600/20 relative overflow-hidden">
+      <div className="aspect-video bg-gradient-to-br from-primary-600/30 via-dark-800 to-accent-600/20 relative overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-4xl font-display font-bold text-white/20 group-hover:text-white/30 transition-colors">
+          <span className="text-5xl font-display font-bold text-primary-500/30 group-hover:text-primary-400/50 transition-all duration-300 group-hover:scale-110">
             {game.title?.charAt(0)}
           </span>
         </div>
+        {/* Glow effect on hover */}
+        <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60" />
         {/* Price Badge */}
         <div className="absolute top-2 right-2">
-          <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
+          <span className={`px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm ${
             formatPrice(game.price) === 'Grátis' 
-              ? 'bg-green-500/90 text-white' 
-              : 'bg-dark-900/90 text-white'
+              ? 'bg-primary-500/90 text-white shadow-lg shadow-primary-500/30' 
+              : 'bg-dark-900/90 text-white border border-dark-700'
           }`}>
             {formatPrice(game.price)}
           </span>
@@ -51,9 +53,9 @@ function GameCard({ game }) {
           </span>
           
           {rating && (
-            <div className="flex items-center text-yellow-400">
+            <div className="flex items-center text-accent-400">
               <Star className="h-4 w-4 fill-current" />
-              <span className="ml-1 text-sm">{rating}</span>
+              <span className="ml-1 text-sm font-medium">{rating}</span>
             </div>
           )}
         </div>
