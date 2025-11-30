@@ -34,7 +34,11 @@ module Api
         if genre.save
           render json: GenreBlueprint.render(genre), status: :created
         else
-          render_error(422, "Unprocessable Entity", "Validation failed", genre.errors.full_messages)
+          if genre.errors[:name].any? { |e| e.include?("taken") || e.include?("already") }
+            render_error(409, "Conflict", "Genre with this name already exists")
+          else
+            render_error(422, "Unprocessable Entity", "Validation failed", genre.errors.full_messages)
+          end
         end
       end
 
