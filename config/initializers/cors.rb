@@ -7,7 +7,7 @@
 
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    # In development, allow all origins for easier testing
+    # In development/test, allow all origins for easier testing
     # In production, this should be restricted to specific domains
     if Rails.env.development? || Rails.env.test?
       origins "*"
@@ -20,7 +20,7 @@ Rails.application.config.middleware.insert_before 0, Rack::Cors do
     resource "/api/*",
       headers: :any,
       methods: [ :get, :post, :put, :patch, :delete, :options, :head ],
-      credentials: !Rails.env.development?, # Disable credentials with wildcard origin in dev
+      credentials: Rails.env.production?, # Only enable credentials in production (with specific origins)
       max_age: 86400, # Cache preflight requests for 24 hours
       expose: [ "Authorization", "X-Request-Id" ]
   end

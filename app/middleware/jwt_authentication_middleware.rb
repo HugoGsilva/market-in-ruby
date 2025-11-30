@@ -61,6 +61,9 @@ class JwtAuthenticationMiddleware
     path = request.path
     method = request.request_method
 
+    # Swagger/API documentation routes are public
+    return false if path.start_with?("/api-docs")
+
     # POST /api/v1/users (user registration) is public
     return false if path == "/api/v1/users" && method == "POST"
 
