@@ -33,6 +33,15 @@ module Api
       # Response: { token: "jwt_token", user: { id: 1, ... } }
       def create
         user = User.new(user_params)
+        
+        # Securely handle role assignment
+        # Only allow 'gamer' or 'developer' for public registration
+        requested_role = params.dig(:user, :role)
+        if ['gamer', 'developer'].include?(requested_role)
+          user.role = requested_role
+        else
+          user.role = 'gamer' # Default to gamer if invalid or missing
+        end
 
         if user.save
           token = JwtService.encode(user.id, user.role)
@@ -85,7 +94,7 @@ module Api
       end
 
       def user_params
-        params.require(:user).permit(:name, :email, :password, :password_confirmation, :role)
+        params.require(:user).permit(:name, :email, :password, :password_confirmation)
       end
 
       def user_update_params
