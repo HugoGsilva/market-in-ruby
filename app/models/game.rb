@@ -14,7 +14,6 @@ class Game < ApplicationRecord
   validates :title, presence: true
   validates :price_cents, numericality: { greater_than_or_equal_to: 0 }
   validates :currency, presence: true, inclusion: { in: Money::Currency.all.map(&:iso_code) }
-  validates :download_url, presence: true
 
   # Scopes
   scope :published, -> { where(published: true) }

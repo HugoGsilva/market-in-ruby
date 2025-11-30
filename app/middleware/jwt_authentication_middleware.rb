@@ -52,12 +52,6 @@ class JwtAuthenticationMiddleware
 
   def requires_authentication?(request)
     # Public routes that don't require authentication
-    public_routes = [
-      "/api/v1/auth/login",
-      "/api/v1/users"
-    ]
-
-    # Check if the path matches any public route
     path = request.path
     method = request.request_method
 
@@ -69,6 +63,15 @@ class JwtAuthenticationMiddleware
 
     # POST /api/v1/auth/login is public
     return false if path == "/api/v1/auth/login" && method == "POST"
+
+    # GET /api/v1/games and /api/v1/games/:id are public
+    return false if path.match?(%r{^/api/v1/games(/\d+)?$}) && method == "GET"
+
+    # GET /api/v1/genres and /api/v1/genres/:id are public
+    return false if path.match?(%r{^/api/v1/genres(/\d+)?$}) && method == "GET"
+
+    # GET /api/v1/games/:id/reviews are public
+    return false if path.match?(%r{^/api/v1/games/\d+/reviews$}) && method == "GET"
 
     # All other routes require authentication
     true

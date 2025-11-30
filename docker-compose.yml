@@ -1,7 +1,8 @@
 version: '3.8'
 
 services:
-  app:
+  # Backend API Rails
+  web:
     build:
       context: .
       dockerfile: Dockerfile.dev
@@ -29,6 +30,23 @@ services:
         bundle exec rails db:prepare &&
         bundle exec rails server -b 0.0.0.0
       "
+
+  # Frontend React + Vite (Development)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    depends_on:
+      - web
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:3000
+    stdin_open: true
+    tty: true
 
   db:
     image: postgres:16-alpine

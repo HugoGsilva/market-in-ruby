@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_28_073709) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_30_151902) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -19,7 +19,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_28_073709) do
     t.text "description"
     t.integer "price_cents", default: 0, null: false
     t.string "currency", default: "USD", null: false
-    t.string "download_url", null: false
+    t.string "download_url"
     t.boolean "published", default: true, null: false
     t.bigint "developer_id", null: false
     t.bigint "genre_id", null: false

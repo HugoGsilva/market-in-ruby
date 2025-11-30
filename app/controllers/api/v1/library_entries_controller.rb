@@ -47,7 +47,11 @@ module Api
       private
 
       def purchase_params
-        params.permit(:game_id, :currency)
+        if params[:library_entry].present?
+          params.require(:library_entry).permit(:game_id, :currency)
+        else
+          params.permit(:game_id, :currency)
+        end
       end
     end
   end

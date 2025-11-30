@@ -8,7 +8,7 @@ module Api
 
       # POST /api/v1/auth/login
       # Authenticates user with email/password and returns JWT token
-      # Request body: { email: "user@example.com", password: "password123" }
+      # Request body: { auth: { email: "user@example.com", password: "password123" } }
       # Response: { token: "jwt_token", user: { id: 1, email: "...", role: "..." } }
       def login
         user = User.find_by(email: login_params[:email])

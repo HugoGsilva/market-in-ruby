@@ -7,6 +7,7 @@ Uma API RESTful para uma plataforma de marketplace de jogos independentes, const
 - [Visão Geral](#-visão-geral)
 - [Stack Tecnológica](#-stack-tecnológica)
 - [Início Rápido](#-início-rápido)
+- [Frontend](#-frontend)
 - [Autenticação](#-autenticação)
 - [Endpoints da API](#-endpoints-da-api)
 - [Documentação Swagger](#-documentação-swagger)
@@ -26,9 +27,11 @@ A IndieGameStore API fornece uma plataforma completa de marketplace para desenvo
 - **Multi-moeda**: Suporte a USD, EUR, BRL via money-rails
 - **Jobs em Background**: Solid Queue (usando PostgreSQL)
 - **Documentação Interativa**: Swagger UI
+- **Frontend React**: SPA com Vite + Tailwind CSS
 
 ## 🛠 Stack Tecnológica
 
+### Backend
 | Tecnologia | Versão | Descrição |
 |------------|--------|-----------|
 | Ruby | 3.3.0 | Linguagem de programação |
@@ -39,6 +42,16 @@ A IndieGameStore API fornece uma plataforma completa de marketplace para desenvo
 | Solid Queue | - | Jobs em background |
 | RSpec | - | Testes |
 | Rswag | - | Documentação Swagger |
+
+### Frontend
+| Tecnologia | Versão | Descrição |
+|------------|--------|-----------|
+| React | 18 | Biblioteca UI |
+| Vite | 5 | Build tool |
+| Tailwind CSS | 3 | Estilização |
+| React Router | 6 | Roteamento |
+| Axios | - | HTTP Client |
+| Lucide React | - | Ícones |
 
 ## 🚀 Início Rápido
 
@@ -63,7 +76,7 @@ cp .env.example .env
 ### 3. Inicie os Serviços
 
 ```bash
-# Build e start
+# Build e start (Backend + Frontend)
 docker compose up --build
 
 # Ou em background
@@ -73,13 +86,69 @@ docker compose up -d --build
 ### 4. Popule o Banco com Dados de Demo
 
 ```bash
-docker compose exec app rails db:seed
+docker compose exec web rails db:seed
 ```
 
-### 5. Acesse a API
+### 5. Acesse a Aplicação
 
+- **Frontend**: http://localhost:5173
 - **API Base URL**: http://localhost:3000
 - **Swagger UI**: http://localhost:3000/api-docs
+
+## 🖥 Frontend
+
+O frontend é uma SPA (Single Page Application) construída com React + Vite + Tailwind CSS.
+
+### Funcionalidades
+
+**Públicas:**
+- 🏠 Listagem de jogos com busca e filtros por gênero
+- 🎮 Detalhes do jogo com reviews
+- 🔐 Login e Registro
+
+**Usuário Autenticado (Gamer):**
+- 📚 Biblioteca de jogos adquiridos
+- 🛒 Compra de jogos
+- ⭐ Avaliação de jogos (reviews)
+- 👤 Gerenciamento de perfil
+
+**Desenvolvedor:**
+- 📊 Dashboard com estatísticas
+- 🎮 CRUD de jogos próprios
+- 📈 Visão de vendas
+
+**Administrador:**
+- 📊 Painel administrativo
+- 👥 Gerenciamento de usuários (CRUD + alteração de roles)
+- 🏷️ Gerenciamento de gêneros (CRUD)
+
+### Executar Frontend Localmente (sem Docker)
+
+```bash
+cd frontend
+
+# Instalar dependências
+npm install
+
+# Criar arquivo de ambiente
+cp .env.example .env
+
+# Iniciar servidor de desenvolvimento
+npm run dev
+```
+
+O frontend estará disponível em http://localhost:5173
+
+### Build de Produção
+
+```bash
+# Via Docker Compose (simula produção)
+docker compose -f docker-compose.prod.yml up --build
+```
+
+No modo produção:
+- Frontend: http://localhost (porta 80) via Nginx
+- API: http://localhost:3000
 
 ## 🔐 Autenticação
 
