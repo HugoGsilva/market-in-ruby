@@ -28,6 +28,7 @@ A IndieGameStore API fornece uma plataforma completa de marketplace para desenvo
 - **Jobs em Background**: Solid Queue (usando PostgreSQL)
 - **Documentação Interativa**: Swagger UI
 - **Frontend React**: SPA com Vite + Tailwind CSS
+- **UI/UX Moderna**: Suporte a Dark Mode e Temas Personalizados
 
 ## 🛠 Stack Tecnológica
 
@@ -35,7 +36,7 @@ A IndieGameStore API fornece uma plataforma completa de marketplace para desenvo
 | Tecnologia | Versão | Descrição |
 |------------|--------|-----------|
 | Ruby | 3.3.0 | Linguagem de programação |
-| Rails | 8.x | Framework web |
+| Rails | 8.0.4 | Framework web |
 | PostgreSQL | 16 | Banco de dados |
 | Docker | - | Containerização |
 | JWT | - | Autenticação |
@@ -92,8 +93,8 @@ docker compose exec web rails db:seed
 ### 5. Acesse a Aplicação
 
 - **Frontend**: http://localhost:5173
-- **API Base URL**: http://localhost:3000
-- **Swagger UI**: http://localhost:3000/api-docs
+- **API Base URL**: http://127.0.0.1:3000 (ou http://localhost:3000)
+- **Swagger UI**: http://127.0.0.1:3000/api-docs
 
 ## 🖥 Frontend
 
@@ -105,6 +106,7 @@ O frontend é uma SPA (Single Page Application) construída com React + Vite + T
 - 🏠 Listagem de jogos com busca e filtros por gênero
 - 🎮 Detalhes do jogo com reviews
 - 🔐 Login e Registro
+- 🌓 **Dark Mode**: Alternância entre temas Claro (Forest Calm) e Escuro (Forest Night)
 
 **Usuário Autenticado (Gamer):**
 - 📚 Biblioteca de jogos adquiridos
@@ -158,7 +160,7 @@ A API usa JWT (JSON Web Tokens) para autenticação. O token deve ser enviado no
 
 ```bash
 # Request
-curl -X POST http://localhost:3000/api/v1/auth/login \
+curl -X POST http://127.0.0.1:3000/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "admin@indiegamestore.com", "password": "password123"}'
 
@@ -178,7 +180,7 @@ curl -X POST http://localhost:3000/api/v1/auth/login \
 
 ```bash
 # Adicione o header Authorization em todas as requisições autenticadas
-curl -X GET http://localhost:3000/api/v1/library_entries \
+curl -X GET http://127.0.0.1:3000/api/v1/library_entries \
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9..."
 ```
 
@@ -256,7 +258,7 @@ GET /api/v1/games?page=1&per_page=20
 Acesse a documentação interativa da API:
 
 ```
-http://localhost:3000/api-docs
+http://127.0.0.1:3000/api-docs
 ```
 
 Na interface Swagger você pode:
@@ -280,7 +282,7 @@ docker compose up -d
 docker compose down
 
 # Ver logs
-docker compose logs -f app
+docker compose logs -f web
 
 # Ver status dos containers
 docker compose ps
@@ -293,39 +295,39 @@ docker compose down && docker compose build && docker compose up
 
 ```bash
 # Acessar console Rails
-docker compose exec app rails console
+docker compose exec web rails console
 
 # Ou abreviado
-docker compose exec app rails c
+docker compose exec web rails c
 ```
 
 ### Banco de Dados
 
 ```bash
 # Rodar migrations
-docker compose exec app rails db:migrate
+docker compose exec web rails db:migrate
 
 # Rollback última migration
-docker compose exec app rails db:rollback
+docker compose exec web rails db:rollback
 
 # Reset completo (drop + create + migrate + seed)
-docker compose exec app rails db:reset
+docker compose exec web rails db:reset
 
 # Apenas seed
-docker compose exec app rails db:seed
+docker compose exec web rails db:seed
 
 # Ver status das migrations
-docker compose exec app rails db:migrate:status
+docker compose exec web rails db:migrate:status
 ```
 
 ### Gems
 
 ```bash
 # Instalar gems
-docker compose exec app bundle install
+docker compose exec web bundle install
 
 # Atualizar gems
-docker compose exec app bundle update
+docker compose exec web bundle update
 ```
 
 ## 🧪 Testes
@@ -333,42 +335,42 @@ docker compose exec app bundle update
 ### Rodar Todos os Testes
 
 ```bash
-docker compose exec app bundle exec rspec
+docker compose exec web bundle exec rspec
 ```
 
 ### Testes por Categoria
 
 ```bash
 # Testes de propriedade (property-based)
-docker compose exec app bundle exec rspec spec/properties/
+docker compose exec web bundle exec rspec spec/properties/
 
 # Testes de factories
-docker compose exec app bundle exec rspec spec/factories_spec.rb
+docker compose exec web bundle exec rspec spec/factories_spec.rb
 
 # Testes de requests/integração
-docker compose exec app bundle exec rspec spec/requests/
+docker compose exec web bundle exec rspec spec/requests/
 
 # Teste específico
-docker compose exec app bundle exec rspec spec/properties/user_properties_spec.rb
+docker compose exec web bundle exec rspec spec/properties/user_properties_spec.rb
 ```
 
 ### Opções de Formatação
 
 ```bash
 # Formato detalhado
-docker compose exec app bundle exec rspec --format documentation
+docker compose exec web bundle exec rspec --format documentation
 
 # Formato progresso (padrão)
-docker compose exec app bundle exec rspec --format progress
+docker compose exec web bundle exec rspec --format progress
 
 # Com seed específico (reproduzir ordem)
-docker compose exec app bundle exec rspec --seed 12345
+docker compose exec web bundle exec rspec --seed 12345
 ```
 
 ### Gerar Documentação Swagger
 
 ```bash
-docker compose exec app rails rswag:specs:swaggerize
+docker compose exec web rails rswag:specs:swaggerize
 ```
 
 ## 📊 Dados de Demonstração
@@ -461,7 +463,7 @@ docker compose down && docker compose up
 
 ```bash
 # Limpar cache
-docker compose exec app rails tmp:clear
+docker compose exec web rails tmp:clear
 
 # Rebuild completo
 docker compose down
@@ -473,7 +475,7 @@ docker compose up
 
 ```bash
 # Reinstalar gems
-docker compose exec app bundle install
+docker compose exec web bundle install
 
 # Ou rebuild da imagem
 docker compose build
@@ -483,10 +485,10 @@ docker compose build
 
 ```bash
 # Ver status
-docker compose exec app rails db:migrate:status
+docker compose exec web rails db:migrate:status
 
 # Rodar migrations
-docker compose exec app rails db:migrate
+docker compose exec web rails db:migrate
 ```
 
 ## 📝 Exemplos de Uso com cURL
@@ -495,7 +497,7 @@ docker compose exec app rails db:migrate
 
 ```bash
 # 1. Login como admin
-TOKEN=$(curl -s -X POST http://localhost:3000/api/v1/auth/login \
+TOKEN=$(curl -s -X POST http://127.0.0.1:3000/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "admin@indiegamestore.com", "password": "password123"}' \
   | jq -r '.token')
@@ -503,19 +505,19 @@ TOKEN=$(curl -s -X POST http://localhost:3000/api/v1/auth/login \
 echo "Token: $TOKEN"
 
 # 2. Criar um novo gênero (admin)
-curl -X POST http://localhost:3000/api/v1/genres \
+curl -X POST http://127.0.0.1:3000/api/v1/genres \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $TOKEN" \
   -d '{"genre": {"name": "Horror", "description": "Jogos de terror"}}'
 
 # 3. Login como developer
-DEV_TOKEN=$(curl -s -X POST http://localhost:3000/api/v1/auth/login \
+DEV_TOKEN=$(curl -s -X POST http://127.0.0.1:3000/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "dev@indiegamestore.com", "password": "password123"}' \
   | jq -r '.token')
 
 # 4. Criar um jogo (developer)
-curl -X POST http://localhost:3000/api/v1/games \
+curl -X POST http://127.0.0.1:3000/api/v1/games \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $DEV_TOKEN" \
   -d '{
@@ -530,23 +532,23 @@ curl -X POST http://localhost:3000/api/v1/games \
   }'
 
 # 5. Login como gamer
-GAMER_TOKEN=$(curl -s -X POST http://localhost:3000/api/v1/auth/login \
+GAMER_TOKEN=$(curl -s -X POST http://127.0.0.1:3000/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "gamer@indiegamestore.com", "password": "password123"}' \
   | jq -r '.token')
 
 # 6. Comprar um jogo
-curl -X POST http://localhost:3000/api/v1/library_entries \
+curl -X POST http://127.0.0.1:3000/api/v1/library_entries \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $GAMER_TOKEN" \
   -d '{"library_entry": {"game_id": 1}}'
 
 # 7. Ver biblioteca
-curl -X GET http://localhost:3000/api/v1/library_entries \
+curl -X GET http://127.0.0.1:3000/api/v1/library_entries \
   -H "Authorization: Bearer $GAMER_TOKEN"
 
 # 8. Criar review
-curl -X POST http://localhost:3000/api/v1/games/1/reviews \
+curl -X POST http://127.0.0.1:3000/api/v1/games/1/reviews \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $GAMER_TOKEN" \
   -d '{"review": {"rating": 5, "content": "Jogo incrível!"}}'
