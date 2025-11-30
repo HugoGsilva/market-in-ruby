@@ -1,7 +1,8 @@
 # Attributes: rating, content, user_id, game_id, created_at, updated_at
 class Review < ApplicationRecord
   # Associations
-  belongs_to :user
+  # Use unscoped to include soft-deleted users for displaying reviews
+  belongs_to :user, -> { unscope(where: :deleted_at) }
   belongs_to :game
 
   # Validations
