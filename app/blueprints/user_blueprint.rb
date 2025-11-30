@@ -17,4 +17,14 @@ class UserBlueprint < Blueprinter::Base
   field :role do |user, options|
     user.role if options[:include_role]
   end
+
+  # Minimal view for authentication response
+  view :minimal do
+    identifier :id
+    field :email do |user|
+      user.email
+    end
+    field :role
+    field :name
+  end
 end
