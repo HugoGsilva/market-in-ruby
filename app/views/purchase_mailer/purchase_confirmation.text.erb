@@ -1,0 +1,23 @@
+Purchase Confirmed!
+==================
+
+Hello <%= @user.name %>,
+
+Thank you for your purchase! Your game is now available for download.
+
+Game: <%= @game.title %>
+-------------------------------
+Price Paid: <%= @price_paid.format %>
+Purchase Date: <%= @purchased_at.strftime("%B %d, %Y at %I:%M %p") %>
+Transaction ID: #<%= @library_entry.id %>
+
+Download your game here:
+<%= @download_url %>
+
+Enjoy your new game!
+
+Best regards,
+The IndieGameStore Team
+
+---
+This email was sent from IndieGameStore. Please do not reply to this email.
