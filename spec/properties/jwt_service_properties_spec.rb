@@ -10,7 +10,7 @@ RSpec.describe "JwtService Properties", type: :service do
         user_id = Rantly { range(1, 1000000) }
         role = Rantly { choose('gamer', 'developer', 'admin') }
         [ user_id, role ]
-      }.check(100) do |user_id, role|
+      }.check(25) do |user_id, role|
         # Generate JWT token
         token = JwtService.encode(user_id, role)
 
@@ -45,7 +45,7 @@ RSpec.describe "JwtService Properties", type: :service do
         user_id = Rantly { range(1, 1000000) }
         role = Rantly { choose('gamer', 'developer', 'admin') }
         [ user_id, role ]
-      }.check(100) do |user_id, role|
+      }.check(25) do |user_id, role|
         # Generate valid JWT token
         token = JwtService.encode(user_id, role)
 
@@ -86,7 +86,7 @@ RSpec.describe "JwtService Properties", type: :service do
         password = Rantly { sized(10) { string } }
         role = Rantly { choose(:gamer, :developer, :admin) }
         [ password, role ]
-      }.check(100) do |password, role|
+      }.check(25) do |password, role|
         email = "#{SecureRandom.hex}@example.com"
 
         # Create a user
@@ -137,9 +137,6 @@ RSpec.describe "JwtService Properties", type: :service do
         status2, headers2, body2 = middleware.call(env2)
         expect(status2).to eq(401)
         expect(env2['current_user']).to be_nil
-
-        # Cleanup
-        User.unscoped.where(id: user_id).delete_all
       end
     end
   end

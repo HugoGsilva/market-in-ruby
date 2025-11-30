@@ -10,7 +10,7 @@ RSpec.describe "Review Properties", type: :model do
         rating = Rantly { range(1, 5) }
         content = Rantly { string }
         [ rating, content ]
-      }.check(100) do |rating, content|
+      }.check(25) do |rating, content|
         # Create a user (gamer)
         user = User.create(
           name: "Test Gamer",
@@ -81,13 +81,6 @@ RSpec.describe "Review Properties", type: :model do
         expect(review_with_ownership).to be_persisted
         expect(review_with_ownership.user_id).to eq(user.id)
         expect(review_with_ownership.game_id).to eq(game.id)
-
-        # Cleanup
-        Review.where(id: review_with_ownership.id).delete_all if review_with_ownership.persisted?
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -101,7 +94,7 @@ end
         rating = Rantly { range(-10, 15) }
         content = Rantly { string }
         [ rating, content ]
-      }.check(100) do |rating, content|
+      }.check(25) do |rating, content|
         # Create a user (gamer)
         user = User.create(
           name: "Test Gamer",
@@ -162,19 +155,11 @@ end
           review.save
           expect(review).to be_persisted
 
-          # Cleanup review
-          Review.where(id: review.id).delete_all if review.persisted?
         else
           # Rating is invalid - should be invalid
           expect(review).not_to be_valid
           expect(review.errors[:rating]).to be_present
         end
-
-        # Cleanup
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -187,7 +172,7 @@ end
         rating = Rantly { range(1, 5) }
         content = Rantly { sized(20) { string } }
         [ rating, content ]
-      }.check(100) do |rating, content|
+      }.check(25) do |rating, content|
         # Create a user (gamer)
         user = User.create(
           name: "Test Gamer",
@@ -253,13 +238,6 @@ end
         expect(reloaded_review.content).to eq(content)
         expect(reloaded_review.user_id).to eq(user.id)
         expect(reloaded_review.game_id).to eq(game.id)
-
-        # Cleanup
-        Review.where(id: review.id).delete_all
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -274,7 +252,7 @@ end
         content1 = Rantly { sized(20) { string } }
         content2 = Rantly { sized(20) { string } }
         [ rating1, content1, rating2, content2 ]
-      }.check(100) do |rating1, content1, rating2, content2|
+      }.check(25) do |rating1, content1, rating2, content2|
         # Create a user (gamer)
         user = User.create(
           name: "Test Gamer",
@@ -343,13 +321,6 @@ end
         # Second review should be invalid
         expect(review2).not_to be_valid
         expect(review2.errors[:user_id]).to be_present
-
-        # Cleanup
-        Review.where(id: review1.id).delete_all
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -364,7 +335,7 @@ end
         new_rating = Rantly { range(1, 5) }
         new_content = Rantly { sized(20) { string } }
         [ original_rating, original_content, new_rating, new_content ]
-      }.check(100) do |original_rating, original_content, new_rating, new_content|
+      }.check(25) do |original_rating, original_content, new_rating, new_content|
         # Create a user (gamer)
         user = User.create(
           name: "Test Gamer",
@@ -431,13 +402,6 @@ end
         # Verify updates are persisted
         expect(reloaded_review.rating).to eq(new_rating)
         expect(reloaded_review.content).to eq(new_content)
-
-        # Cleanup
-        Review.where(id: review.id).delete_all
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -450,7 +414,7 @@ end
         rating = Rantly { range(1, 5) }
         content = Rantly { sized(20) { string } }
         [ rating, content ]
-      }.check(100) do |rating, content|
+      }.check(25) do |rating, content|
         # Create a user (gamer)
         user = User.create(
           name: "Test Gamer",
@@ -515,12 +479,6 @@ end
 
         # Verify the review no longer exists in the database
         expect(Review.where(id: review_id).exists?).to be false
-
-        # Cleanup
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end

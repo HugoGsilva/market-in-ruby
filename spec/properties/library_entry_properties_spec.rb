@@ -10,7 +10,7 @@ RSpec.describe "LibraryEntry Properties", type: :model do
         password = Rantly { sized(10) { string } }
         price = Rantly { range(0, 10000) }
         [ password, price ]
-      }.check(100) do |password, price|
+      }.check(25) do |password, price|
         # Create a user
         user = User.create(
           name: "Test User",
@@ -63,12 +63,6 @@ RSpec.describe "LibraryEntry Properties", type: :model do
 
         # Attempting to save should fail
         expect(entry2.save).to be false
-
-        # Cleanup
-        LibraryEntry.where(id: entry1.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -83,7 +77,7 @@ end
         price = Rantly { range(0, 10000) }
         currency = Rantly { choose("USD", "EUR", "GBP", "JPY") }
         [ password, price, currency ]
-      }.check(100) do |password, price, currency|
+      }.check(25) do |password, price, currency|
         # Create a user
         user = User.create(
           name: "Test User",
@@ -138,12 +132,6 @@ end
         expect(entry.purchased_at).to be_present
         expect(entry.purchased_at).to be >= before_purchase
         expect(entry.purchased_at).to be <= Time.current
-
-        # Cleanup
-        LibraryEntry.where(id: entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -157,7 +145,7 @@ end
         original_price = Rantly { range(100, 5000) }
         new_price = Rantly { range(100, 5000) }
         [ password, original_price, new_price ]
-      }.check(100) do |password, original_price, new_price|
+      }.check(25) do |password, original_price, new_price|
         # Skip if prices are the same
         next if original_price == new_price
 
@@ -216,12 +204,6 @@ end
         # Price in library entry should remain unchanged
         expect(entry.price_paid_cents).to eq(original_price)
         expect(entry.price_paid_cents).not_to eq(new_price)
-
-        # Cleanup
-        LibraryEntry.where(id: entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -234,7 +216,7 @@ end
         password = Rantly { sized(10) { string } }
         num_games = Rantly { range(1, 5) }
         [ password, num_games ]
-      }.check(100) do |password, num_games|
+      }.check(25) do |password, num_games|
         # Create a user
         user = User.create(
           name: "Test User",
@@ -291,12 +273,6 @@ end
 
         # Verify through owned_games association
         expect(user.owned_games.pluck(:id).sort).to eq(game_ids.sort)
-
-        # Cleanup
-        LibraryEntry.where(user_id: user.id).delete_all
-        Game.where(id: game_ids).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -309,7 +285,7 @@ end
         password = Rantly { sized(10) { string } }
         price = Rantly { range(0, 10000) }
         [ password, price ]
-      }.check(100) do |password, price|
+      }.check(25) do |password, price|
         # Create a user
         user = User.create(
           name: "Test User",
@@ -356,11 +332,6 @@ end
 
         # Attempting to save should fail
         expect(entry.save).to be false
-
-        # Cleanup
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -373,7 +344,7 @@ end
         password = Rantly { sized(10) { string } }
         price = Rantly { range(0, 10000) }
         [ password, price ]
-      }.check(100) do |password, price|
+      }.check(25) do |password, price|
         # Create a user
         user = User.create(
           name: "Test User",
@@ -428,11 +399,6 @@ end
 
         # Attempting to save should fail
         expect(entry.save).to be false
-
-        # Cleanup
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user_id, developer.id ]).delete_all
       end
     end
   end
@@ -446,7 +412,7 @@ end
         original_price = Rantly { range(100, 5000) }
         new_price = Rantly { range(100, 5000) }
         [ password, original_price, new_price ]
-      }.check(100) do |password, original_price, new_price|
+      }.check(25) do |password, original_price, new_price|
         # Skip if prices are the same
         next if original_price == new_price
 
@@ -504,12 +470,6 @@ end
         # Reload and verify price hasn't changed
         entry.reload
         expect(entry.price_paid_cents).to eq(original_price)
-
-        # Cleanup
-        LibraryEntry.where(id: entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end

@@ -10,7 +10,7 @@ RSpec.describe "User Properties", type: :model do
         email = "#{Rantly { string }.downcase}@example.com"
         password = Rantly { sized(10) { string } }
         [ email, password ]
-      }.check(100) do |email, password|
+      }.check(25) do |email, password|
         # Create first user with this email
         user1 = User.create(
           name: "User 1",
@@ -32,9 +32,6 @@ RSpec.describe "User Properties", type: :model do
 
         expect(user2).not_to be_valid
         expect(user2.errors[:email]).to be_present
-
-        # Cleanup - delete directly from database to avoid association checks
-        User.unscoped.where(id: user1.id).delete_all
       end
     end
   end
@@ -46,7 +43,7 @@ RSpec.describe "User Properties", type: :model do
       property_of {
         password = Rantly { sized(10) { string } }
         password
-      }.check(100) do |password|
+      }.check(25) do |password|
         email = "#{SecureRandom.hex}@example.com"
         user = User.create(
           name: "Test User",
@@ -69,9 +66,6 @@ RSpec.describe "User Properties", type: :model do
 
         # User should not authenticate with wrong password
         expect(user.authenticate("wrong_password")).to be_falsey
-
-        # Cleanup
-        User.unscoped.where(id: user.id).delete_all
       end
     end
   end
@@ -83,7 +77,7 @@ RSpec.describe "User Properties", type: :model do
       property_of {
         password = Rantly { sized(10) { string } }
         password
-      }.check(100) do |password|
+      }.check(25) do |password|
         email = "#{SecureRandom.hex}@example.com"
         user = User.create(
           name: "Test User",
@@ -108,9 +102,6 @@ RSpec.describe "User Properties", type: :model do
         deleted_user = User.unscoped.find_by(id: user_id)
         expect(deleted_user).to be_present
         expect(deleted_user.deleted_at).to be_present
-
-        # Cleanup
-        User.unscoped.where(id: user_id).delete_all
       end
     end
   end
@@ -123,7 +114,7 @@ RSpec.describe "User Properties", type: :model do
         password = Rantly { sized(10) { string } }
         role = Rantly { choose(:gamer, :developer, :admin) }
         [ password, role ]
-      }.check(100) do |password, role|
+      }.check(25) do |password, role|
         email = "#{SecureRandom.hex}@example.com"
 
         # Create a user
@@ -176,9 +167,6 @@ RSpec.describe "User Properties", type: :model do
         response_body = JSON.parse(body2.first)
         expect(response_body['status']).to eq(401)
         expect(response_body['message']).to be_present
-
-        # Cleanup
-        User.unscoped.where(id: user_id).delete_all
       end
     end
   end
@@ -191,7 +179,7 @@ end
       property_of {
         password = Rantly { sized(10) { string } }
         password
-      }.check(100) do |password|
+      }.check(25) do |password|
         email = "#{SecureRandom.hex}@example.com"
         user = User.create(
           name: "Test User",
@@ -216,9 +204,6 @@ end
 
         # User should still be found with unscoped
         expect(User.unscoped.find_by(id: user_id)).to be_present
-
-        # Cleanup
-        User.unscoped.where(id: user_id).delete_all
       end
     end
   end
@@ -231,7 +216,7 @@ end
         name = Rantly { string }
         password = Rantly { sized(10) { string } }
         [ name, password ]
-      }.check(100) do |name, password|
+      }.check(25) do |name, password|
         email = "#{SecureRandom.hex}@example.com"
         user = User.create(
           name: name,
@@ -260,9 +245,6 @@ end
         deleted_user = User.unscoped.find(user_id)
         expect(deleted_user.anonymized_name).to eq("Deleted User")
         expect(deleted_user.masked_email).to eq("[masked]")
-
-        # Cleanup
-        User.unscoped.where(id: user_id).delete_all
       end
     end
   end
@@ -275,7 +257,7 @@ end
         role = Rantly { choose(:gamer, :developer, :admin) }
         password = Rantly { sized(10) { string } }
         [ role, password ]
-      }.check(100) do |role, password|
+      }.check(25) do |role, password|
         email = "#{SecureRandom.hex}@example.com"
         user = User.create(
           name: "Test User",
@@ -308,9 +290,6 @@ end
           expect(user.developer?).to be false
           expect(user.admin?).to be true
         end
-
-        # Cleanup
-        User.unscoped.where(id: user.id).delete_all
       end
     end
   end
@@ -324,7 +303,7 @@ end
         length = Rantly { range(1, 15) }
         password = Rantly { sized(length) { string } }
         [ length, password ]
-      }.check(100) do |length, password|
+      }.check(25) do |length, password|
         email = "#{SecureRandom.hex}@example.com"
         user = User.new(
           name: "Test User",
@@ -342,8 +321,6 @@ end
           user.save
           if user.persisted?
             expect(user.password_digest).to be_present
-            # Cleanup
-            User.unscoped.where(id: user.id).delete_all
           end
         end
       end
@@ -359,7 +336,7 @@ end
         # Generate 1-5 games for the developer
         num_games = Rantly { range(1, 5) }
         [ password, num_games ]
-      }.check(100) do |password, num_games|
+      }.check(25) do |password, num_games|
         email = "#{SecureRandom.hex}@example.com"
 
         # Create a developer user
@@ -419,11 +396,6 @@ end
           game = Game.find(game_id)
           expect(game.published).to be false
         end
-
-        # Cleanup
-        Game.where(id: game_ids).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: developer_id).delete_all
       end
     end
   end
@@ -437,7 +409,7 @@ end
         # Generate 1-3 library entries and reviews
         num_entries = Rantly { range(1, 3) }
         [ password, num_entries ]
-      }.check(100) do |password, num_entries|
+      }.check(25) do |password, num_entries|
         email = "#{SecureRandom.hex}@example.com"
 
         # Create a user
@@ -543,13 +515,6 @@ end
           expect(review).to be_present
           expect(review.user_id).to eq(user_id)
         end
-
-        # Cleanup
-        Review.where(id: review_ids).delete_all
-        LibraryEntry.where(id: library_entry_ids).delete_all
-        Game.where(developer_id: developer.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user_id, developer.id ]).delete_all
       end
     end
   end

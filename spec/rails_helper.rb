@@ -23,7 +23,7 @@ require 'factory_bot_rails'
 # directory. Alternatively, in the individual `*_spec.rb` files, manually
 # require only the support files necessary.
 #
-# Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
+Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
 
 # Checks for pending migrations and applies them before tests are run.
 # If you are not using ActiveRecord, you can remove these lines.
@@ -45,18 +45,14 @@ RSpec.configure do |config|
   # This is MUCH faster than manual cleanup with delete_all
   config.use_transactional_fixtures = true
 
-  # Use around hooks to ensure proper transaction handling for property tests
-  config.around(:each, type: :model) do |example|
-    ActiveRecord::Base.transaction do
-      example.run
-      raise ActiveRecord::Rollback
-    end
-  end
-
-  config.around(:each, type: :service) do |example|
-    ActiveRecord::Base.transaction do
-      example.run
-      raise ActiveRecord::Rollback
+  # Use around hooks to ensure proper transaction handling for ALL test types
+  # This wraps property tests in transactions for automatic cleanup
+  %i[model service mailer job].each do |test_type|
+    config.around(:each, type: test_type) do |example|
+      ActiveRecord::Base.transaction do
+        example.run
+        raise ActiveRecord::Rollback
+      end
     end
   end
 

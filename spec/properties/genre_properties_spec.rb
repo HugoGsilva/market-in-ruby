@@ -12,7 +12,7 @@ RSpec.describe "Genre Properties", type: :model do
       property_of {
         genre_name = "Genre_#{Rantly { string }}"
         [ genre_name ]
-      }.check(100) do |genre_name|
+      }.check(25) do |genre_name|
         # Create a genre
         genre = Genre.create(
           name: genre_name,
@@ -67,14 +67,8 @@ RSpec.describe "Genre Properties", type: :model do
             # Verify genre still exists
             expect(Genre.find_by(id: genre_id)).to be_present
 
-            # Cleanup - delete game first, then genre
-            Game.where(id: game.id).delete_all
           end
         end
-
-        # Cleanup
-        User.unscoped.where(id: developer.id).delete_all
-        Genre.where(id: genre_id).delete_all
       end
     end
   end

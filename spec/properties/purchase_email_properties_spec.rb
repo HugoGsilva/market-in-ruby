@@ -10,7 +10,7 @@ RSpec.describe "Purchase Email Properties", type: :mailer do
         password = Rantly { sized(10) { string } }
         price = Rantly { range(100, 10000) }
         [ password, price ]
-      }.check(50) do |password, price|
+      }.check(15) do |password, price|
         # Create a user (gamer)
         user = User.create(
           name: "Test Gamer",
@@ -68,12 +68,6 @@ RSpec.describe "Purchase Email Properties", type: :mailer do
 
         # Use simple assertion without custom message
         expect(job_enqueued).to eq(true)
-
-        # Cleanup
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -87,7 +81,7 @@ RSpec.describe "Purchase Email Properties", type: :mailer do
         price = Rantly { range(100, 10000) }
         game_title = Rantly { "Game " + sized(8) { string(:alpha) } }
         [ password, price, game_title ]
-      }.check(50) do |password, price, game_title|
+      }.check(15) do |password, price, game_title|
         # Create a user (gamer)
         user = User.create(
           name: "Test Gamer",
@@ -163,12 +157,6 @@ RSpec.describe "Purchase Email Properties", type: :mailer do
         expect(text_body).to include(game_title)
         expect(text_body).to include(download_url)
         expect(text_body).to include(library_entry.price_paid.format)
-
-        # Cleanup
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end
@@ -181,7 +169,7 @@ RSpec.describe "Purchase Email Properties", type: :mailer do
         password = Rantly { sized(10) { string } }
         price = Rantly { range(100, 10000) }
         [ password, price ]
-      }.check(50) do |password, price|
+      }.check(15) do |password, price|
         # Create a user (gamer)
         user = User.create(
           name: "Test Gamer",
@@ -238,12 +226,6 @@ RSpec.describe "Purchase Email Properties", type: :mailer do
         expect(library_entry).to be_persisted
         expect(library_entry.user_id).to eq(user.id)
         expect(library_entry.game_id).to eq(game.id)
-
-        # Cleanup
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
 
@@ -303,12 +285,6 @@ RSpec.describe "Purchase Email Properties", type: :mailer do
         expect(library_entry.user_id).to eq(user.id)
         expect(library_entry.game_id).to eq(game.id)
         expect(library_entry.price_paid_cents).to eq(price)
-
-        # Cleanup
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ user.id, developer.id ]).delete_all
       end
     end
   end

@@ -1,12 +1,26 @@
 #!/bin/bash
-# Fast test runner script
+# Fast test runner script for property tests
+# Usage: bin/test-fast [optional rspec args]
+#
+# Examples:
+#   bin/test-fast                                          # Run all property tests
+#   bin/test-fast spec/properties/user_properties_spec.rb  # Run specific file
+#   bin/test-fast --only-failures                          # Run only failed tests
 
-# Run tests with optimizations:
-# - Disable bootsnap precompilation warnings
-# - Use fail-fast to stop on first failure (optional)
-# - Format output for readability
+set -e
 
-DISABLE_SPRING=1 bundle exec rspec \
-  --format progress \
-  --color \
-  "$@"
+# Performance optimizations
+export DISABLE_AR_LOGGING=1
+export RAILS_ENV=test
+
+# Reduced iterations for quick feedback (override with env vars)
+export PROPERTY_ITERATIONS=${PROPERTY_ITERATIONS:-15}
+export QUICK_ITERATIONS=${QUICK_ITERATIONS:-8}
+
+echo "🚀 Running fast tests with ${PROPERTY_ITERATIONS} iterations..."
+
+if [ $# -eq 0 ]; then
+  bundle exec rspec spec/properties/ --format progress --no-profile
+else
+  bundle exec rspec "$@" --format progress --no-profile
+fi

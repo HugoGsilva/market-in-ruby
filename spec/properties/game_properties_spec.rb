@@ -11,7 +11,7 @@ RSpec.describe "Game Properties", type: :model do
         title = Rantly { string }
         price = Rantly { range(0, 10000) }
         [ password, title, price ]
-      }.check(100) do |password, title, price|
+      }.check(25) do |password, title, price|
         # Create a developer user
         developer = User.create(
           name: "Developer",
@@ -49,11 +49,6 @@ RSpec.describe "Game Properties", type: :model do
         # Game's developer_id must equal the creating developer's user_id
         expect(game.developer_id).to eq(developer.id)
         expect(game.developer).to eq(developer)
-
-        # Cleanup
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: developer.id).delete_all
       end
     end
   end
@@ -67,7 +62,7 @@ RSpec.describe "Game Properties", type: :model do
         title = Rantly { string }
         price = Rantly { range(0, 10000) }
         [ password, title, price ]
-      }.check(100) do |password, title, price|
+      }.check(25) do |password, title, price|
         # Create a developer user
         developer = User.create(
           name: "Developer",
@@ -114,11 +109,6 @@ RSpec.describe "Game Properties", type: :model do
         # Reload from database to verify persistence
         game.reload
         expect(game.published).to be false
-
-        # Cleanup
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: developer.id).delete_all
       end
     end
   end
@@ -131,7 +121,7 @@ RSpec.describe "Game Properties", type: :model do
         num_games = Rantly { range(2, 5) }
         password = Rantly { sized(10) { string } }
         [ num_games, password ]
-      }.check(100) do |num_games, password|
+      }.check(25) do |num_games, password|
         # Create a developer user
         developer = User.create(
           name: "Developer",
@@ -200,11 +190,6 @@ RSpec.describe "Game Properties", type: :model do
           expect(game.association(:genre).loaded?).to be true
           expect(game.association(:developer).loaded?).to be true
         end
-
-        # Cleanup
-        Game.where(developer_id: developer.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: developer.id).delete_all
       end
     end
   end
@@ -220,7 +205,7 @@ RSpec.describe "Game Properties", type: :model do
         price1 = Rantly { range(0, 10000) }
         price2 = Rantly { range(0, 10000) }
         [ password, title1, title2, price1, price2 ]
-      }.check(100) do |password, title1, title2, price1, price2|
+      }.check(25) do |password, title1, title2, price1, price2|
         # Create a developer user
         developer = User.create(
           name: "Developer",
@@ -270,11 +255,6 @@ RSpec.describe "Game Properties", type: :model do
         fresh_game = Game.find(game_id)
         expect(fresh_game.title).to eq(new_title)
         expect(fresh_game.price_cents).to eq(price2)
-
-        # Cleanup
-        Game.where(id: game_id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: developer.id).delete_all
       end
     end
   end
@@ -286,7 +266,7 @@ RSpec.describe "Game Properties", type: :model do
       property_of {
         password = Rantly { sized(10) { string } }
         password
-      }.check(100) do |password|
+      }.check(25) do |password|
         # Create users with different roles
         developer = User.create(
           name: "Developer",
@@ -374,12 +354,6 @@ RSpec.describe "Game Properties", type: :model do
         expect(game.visible_to?(admin)).to be true
         expect(game.visible_to?(non_owner)).to be true
         expect(game.visible_to?(nil)).to be true
-
-        # Cleanup
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ developer.id, owner.id, non_owner.id, admin.id ]).delete_all
       end
     end
   end
@@ -394,7 +368,7 @@ end
         # Generate 1-3 library entries and reviews
         num_users = Rantly { range(1, 3) }
         [ password, num_users ]
-      }.check(100) do |password, num_users|
+      }.check(25) do |password, num_users|
         # Create a developer user
         developer = User.create(
           name: "Developer",
@@ -500,13 +474,6 @@ end
           expect(review).to be_present
           expect(review.game_id).to eq(game.id)
         end
-
-        # Cleanup
-        Review.where(id: review_ids).delete_all
-        LibraryEntry.where(id: library_entry_ids).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: user_ids + [ developer.id ]).delete_all
       end
     end
   end

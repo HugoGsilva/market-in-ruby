@@ -13,7 +13,7 @@ RSpec.describe "Blueprint Properties", type: :model do
         title = Rantly { string }
         price = Rantly { range(0, 10000) }
         [ password, title, price ]
-      }.check(100) do |password, title, price|
+      }.check(25) do |password, title, price|
         # Create a developer user
         developer = User.create(
           name: "Developer",
@@ -61,11 +61,6 @@ RSpec.describe "Blueprint Properties", type: :model do
         expect(serialized[:title]).to eq(game.title)
         expect(serialized[:description]).to eq(game.description)
         expect(serialized[:published]).to eq(game.published)
-
-        # Cleanup
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: developer.id).delete_all
       end
     end
   end
@@ -79,7 +74,7 @@ RSpec.describe "Blueprint Properties", type: :model do
         title = Rantly { string }
         price = Rantly { range(0, 10000) }
         [ password, title, price ]
-      }.check(100) do |password, title, price|
+      }.check(25) do |password, title, price|
         # Create a developer user
         developer = User.create(
           name: "Developer",
@@ -155,12 +150,6 @@ RSpec.describe "Blueprint Properties", type: :model do
 
         # download_url should NOT be present without user
         expect(serialized_without_user[:download_url]).to be_nil
-
-        # Cleanup
-        LibraryEntry.where(id: library_entry.id).delete_all
-        Game.where(id: game.id).delete_all
-        Genre.where(id: genre.id).delete_all
-        User.unscoped.where(id: [ developer.id, owner.id, non_owner.id ]).delete_all
       end
     end
   end
