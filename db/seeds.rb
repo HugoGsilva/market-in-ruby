@@ -10,14 +10,14 @@ puts "🌱 Seeding database..."
 puts "Creating genres..."
 
 genres = {
-  "RPG" => "Role-playing games with character development and story progression",
-  "FPS" => "First-person shooter games with fast-paced action",
-  "Platformer" => "Side-scrolling or 3D platforming adventure games",
-  "Puzzle" => "Brain-teasing puzzle and logic games",
-  "Adventure" => "Story-driven exploration and adventure games",
-  "Roguelike" => "Procedurally generated dungeons with permadeath mechanics",
-  "Simulation" => "Realistic simulation and management games",
-  "Strategy" => "Turn-based or real-time strategy games"
+  "RPG" => "Jogos de interpretação de papéis com desenvolvimento de personagem e progressão de história",
+  "FPS" => "Jogos de tiro em primeira pessoa com ação rápida",
+  "Platformer" => "Jogos de aventura em plataforma 2D ou 3D",
+  "Puzzle" => "Jogos de quebra-cabeça e lógica para desafiar a mente",
+  "Adventure" => "Jogos de exploração e aventura focados na história",
+  "Roguelike" => "Masmorras geradas proceduralmente com mecânicas de morte permanente",
+  "Simulation" => "Jogos de simulação e gerenciamento realistas",
+  "Strategy" => "Jogos de estratégia em tempo real ou por turnos"
 }
 
 created_genres = {}
@@ -26,109 +26,109 @@ genres.each do |name, description|
     g.description = description
   end
   created_genres[name] = genre
-  puts "  ✓ Genre: #{name}"
+  puts "  ✓ Gênero: #{name}"
 end
 
 # =============================================================================
 # USERS
 # =============================================================================
-puts "\nCreating users..."
+puts "\nCriando usuários..."
 
 # Admin user
 admin = User.find_or_create_by!(email: "admin@indiegamestore.com") do |u|
-  u.name = "Admin User"
+  u.name = "Administrador"
   u.password = "password123"
   u.role = :admin
 end
-puts "  ✓ Admin: #{admin.email} (password: password123)"
+puts "  ✓ Admin: #{admin.email} (senha: password123)"
 
 # Developer users
 developer1 = User.find_or_create_by!(email: "dev@indiegamestore.com") do |u|
-  u.name = "Indie Dev Studio"
+  u.name = "Estúdio Capivara"
   u.password = "password123"
   u.role = :developer
 end
-puts "  ✓ Developer: #{developer1.email} (password: password123)"
+puts "  ✓ Desenvolvedor: #{developer1.email} (senha: password123)"
 
 developer2 = User.find_or_create_by!(email: "pixelmaster@indiegamestore.com") do |u|
   u.name = "PixelMaster Games"
   u.password = "password123"
   u.role = :developer
 end
-puts "  ✓ Developer: #{developer2.email} (password: password123)"
+puts "  ✓ Desenvolvedor: #{developer2.email} (senha: password123)"
 
 developer3 = User.find_or_create_by!(email: "retrostudio@indiegamestore.com") do |u|
-  u.name = "Retro Studio"
+  u.name = "Retro Studio Brasil"
   u.password = "password123"
   u.role = :developer
 end
-puts "  ✓ Developer: #{developer3.email} (password: password123)"
+puts "  ✓ Desenvolvedor: #{developer3.email} (senha: password123)"
 
 # Gamer users
 gamer1 = User.find_or_create_by!(email: "gamer@indiegamestore.com") do |u|
-  u.name = "Pro Gamer"
+  u.name = "Pro Gamer BR"
   u.password = "password123"
   u.role = :gamer
 end
-puts "  ✓ Gamer: #{gamer1.email} (password: password123)"
+puts "  ✓ Gamer: #{gamer1.email} (senha: password123)"
 
 gamer2 = User.find_or_create_by!(email: "casual@indiegamestore.com") do |u|
-  u.name = "Casual Player"
+  u.name = "Jogador Casual"
   u.password = "password123"
   u.role = :gamer
 end
-puts "  ✓ Gamer: #{gamer2.email} (password: password123)"
+puts "  ✓ Gamer: #{gamer2.email} (senha: password123)"
 
 gamer3 = User.find_or_create_by!(email: "retrolover@indiegamestore.com") do |u|
-  u.name = "Retro Lover"
+  u.name = "Amante Retrô"
   u.password = "password123"
   u.role = :gamer
 end
-puts "  ✓ Gamer: #{gamer3.email} (password: password123)"
+puts "  ✓ Gamer: #{gamer3.email} (senha: password123)"
 
 # =============================================================================
 # GAMES
 # =============================================================================
-puts "\nCreating games..."
+puts "\nCriando jogos..."
 
 games_data = [
   # Developer 1 games (3 published, 1 unpublished)
   {
     developer: developer1,
-    title: "Dungeon Quest",
-    description: "An epic roguelike adventure through procedurally generated dungeons. Face challenging enemies, discover rare loot, and uncover the secrets of the ancient dungeon.",
+    title: "Cangaceiro Quest",
+    description: "Uma aventura roguelike épica pelo sertão nordestino. Enfrente inimigos desafiadores do folclore brasileiro, descubra tesouros raros e desvende os segredos do cangaço.",
     price_cents: 1499,
-    currency: "USD",
+    currency: "BRL",
     genre: "Roguelike",
-    download_url: "https://downloads.indiegamestore.com/dungeon-quest-v1.2.3.zip",
+    download_url: "https://downloads.indiegamestore.com/cangaceiro-quest-v1.2.3.zip",
     published: true
   },
   {
     developer: developer1,
-    title: "Space Explorer",
-    description: "Navigate through the cosmos in this relaxing space exploration game. Discover new planets, collect resources, and build your own space station.",
+    title: "Explorador Espacial Tupiniquim",
+    description: "Navegue pelo cosmos nesta relaxante exploração espacial. Descubra novos planetas, colete recursos e construa sua própria estação espacial com tecnologia nacional.",
     price_cents: 999,
-    currency: "USD",
+    currency: "BRL",
     genre: "Adventure",
     download_url: "https://downloads.indiegamestore.com/space-explorer-v2.0.1.zip",
     published: true
   },
   {
     developer: developer1,
-    title: "Puzzle Kingdom",
-    description: "A charming puzzle game with over 200 hand-crafted levels. Match, swap, and solve your way through a magical kingdom.",
+    title: "Reino dos Enigmas",
+    description: "Um jogo de quebra-cabeça encantador com mais de 200 níveis feitos à mão. Combine, troque e resolva seu caminho através de um reino mágico inspirado na Amazônia.",
     price_cents: 499,
-    currency: "USD",
+    currency: "BRL",
     genre: "Puzzle",
     download_url: "https://downloads.indiegamestore.com/puzzle-kingdom-v1.5.0.zip",
     published: true
   },
   {
     developer: developer1,
-    title: "Secret Project X",
-    description: "An upcoming title from Indie Dev Studio. Stay tuned for more information!",
+    title: "Projeto Secreto X",
+    description: "Um título futuro do Estúdio Capivara. Fique ligado para mais informações!",
     price_cents: 2499,
-    currency: "USD",
+    currency: "BRL",
     genre: "RPG",
     download_url: "https://downloads.indiegamestore.com/secret-project-x-alpha.zip",
     published: false
@@ -137,8 +137,8 @@ games_data = [
   # Developer 2 games (PixelMaster)
   {
     developer: developer2,
-    title: "Pixel Runner",
-    description: "A fast-paced endless runner with gorgeous pixel art. Dodge obstacles, collect coins, and unlock new characters in this addictive game.",
+    title: "Corredor de Pixel",
+    description: "Um corredor infinito acelerado com linda pixel art. Desvie de obstáculos, colete moedas e desbloqueie novos personagens neste jogo viciante.",
     price_cents: 299,
     currency: "USD",
     genre: "Platformer",
@@ -147,8 +147,8 @@ games_data = [
   },
   {
     developer: developer2,
-    title: "Neon Blaster",
-    description: "An intense top-down shooter with retro neon aesthetics. Blast through waves of enemies in this arcade-style action game.",
+    title: "Detonador Neon",
+    description: "Um jogo de tiro intenso com estética neon retrô. Exploda ondas de inimigos neste jogo de ação estilo arcade.",
     price_cents: 799,
     currency: "USD",
     genre: "FPS",
@@ -157,8 +157,8 @@ games_data = [
   },
   {
     developer: developer2,
-    title: "Farm Tycoon",
-    description: "Build your dream farm from scratch! Plant crops, raise animals, and expand your agricultural empire in this relaxing simulation game.",
+    title: "Fazenda Tycoon",
+    description: "Construa a fazenda dos seus sonhos do zero! Plante colheitas, crie animais e expanda seu império agrícola neste relaxante jogo de simulação.",
     price_cents: 1299,
     currency: "USD",
     genre: "Simulation",
@@ -169,8 +169,8 @@ games_data = [
   # Developer 3 games (Retro Studio) - with different currencies
   {
     developer: developer3,
-    title: "Castle Defense",
-    description: "Protect your kingdom from invading hordes in this strategic tower defense game. Build towers, upgrade defenses, and command your troops.",
+    title: "Defesa do Castelo",
+    description: "Proteja seu reino de hordas invasoras neste jogo estratégico de defesa de torre. Construa torres, melhore defesas e comande suas tropas.",
     price_cents: 1099,
     currency: "EUR",
     genre: "Strategy",
@@ -179,8 +179,8 @@ games_data = [
   },
   {
     developer: developer3,
-    title: "Legends of Aria",
-    description: "An epic RPG adventure set in a fantasy world. Create your hero, embark on quests, and save the realm from darkness.",
+    title: "Lendas de Aria",
+    description: "Uma aventura épica de RPG ambientada em um mundo de fantasia. Crie seu herói, embarque em missões e salve o reino da escuridão.",
     price_cents: 2499,
     currency: "EUR",
     genre: "RPG",
@@ -189,8 +189,8 @@ games_data = [
   },
   {
     developer: developer3,
-    title: "Super Jump Bros",
-    description: "A love letter to classic platformers. Run, jump, and bounce through colorful worlds filled with secrets and challenges.",
+    title: "Super Pulo Bros",
+    description: "Uma carta de amor aos jogos de plataforma clássicos. Corra, pule e quique através de mundos coloridos cheios de segredos e desafios.",
     price_cents: 1999,
     currency: "BRL",
     genre: "Platformer",
@@ -210,32 +210,32 @@ games_data.each do |game_data|
     g.published = game_data[:published]
   end
   created_games[game_data[:title]] = game
-  status = game.published ? "published" : "unpublished"
-  puts "  ✓ Game: #{game.title} (#{game.price.format}) - #{status}"
+  status = game.published ? "publicado" : "não publicado"
+  puts "  ✓ Jogo: #{game.title} (#{game.price.format}) - #{status}"
 end
 
 # =============================================================================
 # LIBRARY ENTRIES (Purchases)
 # =============================================================================
-puts "\nCreating library entries (purchases)..."
+puts "\nCriando entradas na biblioteca (compras)..."
 
 purchases = [
   # Gamer 1 purchases
-  { user: gamer1, game: "Dungeon Quest" },
-  { user: gamer1, game: "Space Explorer" },
-  { user: gamer1, game: "Neon Blaster" },
-  { user: gamer1, game: "Legends of Aria" },
+  { user: gamer1, game: "Cangaceiro Quest" },
+  { user: gamer1, game: "Explorador Espacial Tupiniquim" },
+  { user: gamer1, game: "Detonador Neon" },
+  { user: gamer1, game: "Lendas de Aria" },
 
   # Gamer 2 purchases
-  { user: gamer2, game: "Puzzle Kingdom" },
-  { user: gamer2, game: "Pixel Runner" },
-  { user: gamer2, game: "Farm Tycoon" },
+  { user: gamer2, game: "Reino dos Enigmas" },
+  { user: gamer2, game: "Corredor de Pixel" },
+  { user: gamer2, game: "Fazenda Tycoon" },
 
   # Gamer 3 purchases
-  { user: gamer3, game: "Super Jump Bros" },
-  { user: gamer3, game: "Castle Defense" },
-  { user: gamer3, game: "Dungeon Quest" },
-  { user: gamer3, game: "Pixel Runner" }
+  { user: gamer3, game: "Super Pulo Bros" },
+  { user: gamer3, game: "Defesa do Castelo" },
+  { user: gamer3, game: "Cangaceiro Quest" },
+  { user: gamer3, game: "Corredor de Pixel" }
 ]
 
 purchases.each do |purchase|
@@ -244,73 +244,73 @@ purchases.each do |purchase|
     le.price_paid = game.price
     le.purchased_at = rand(1..90).days.ago
   end
-  puts "  ✓ #{purchase[:user].name} purchased #{game.title}"
+  puts "  ✓ #{purchase[:user].name} comprou #{game.title}"
 end
 
 # =============================================================================
 # REVIEWS
 # =============================================================================
-puts "\nCreating reviews..."
+puts "\nCriando avaliações..."
 
 reviews_data = [
   # Gamer 1 reviews
   {
     user: gamer1,
-    game: "Dungeon Quest",
+    game: "Cangaceiro Quest",
     rating: 5,
-    content: "Absolutely fantastic roguelike! The procedural generation keeps every run fresh and exciting. I've put over 100 hours into this game and still discovering new things."
+    content: "Roguelike absolutamente fantástico! A geração procedural mantém cada partida nova e emocionante. Já joguei mais de 100 horas e ainda estou descobrindo coisas novas sobre o cangaço."
   },
   {
     user: gamer1,
-    game: "Space Explorer",
+    game: "Explorador Espacial Tupiniquim",
     rating: 4,
-    content: "Very relaxing game with beautiful visuals. Great for unwinding after work. Only giving 4 stars because I wish there was more late-game content."
+    content: "Jogo muito relaxante com visuais lindos. Ótimo para descontrair depois do trabalho. Só dou 4 estrelas porque queria mais conteúdo no final do jogo."
   },
   {
     user: gamer1,
-    game: "Neon Blaster",
+    game: "Detonador Neon",
     rating: 5,
-    content: "Pure arcade goodness! The neon aesthetic is gorgeous and the gameplay is incredibly tight. Perfect for quick gaming sessions."
+    content: "Pura diversão arcade! A estética neon é linda e a jogabilidade é incrivelmente precisa. Perfeito para sessões rápidas de jogo."
   },
 
   # Gamer 2 reviews
   {
     user: gamer2,
-    game: "Puzzle Kingdom",
+    game: "Reino dos Enigmas",
     rating: 5,
-    content: "Such a charming puzzle game! The difficulty curve is perfect and the art style is adorable. Highly recommended for puzzle fans."
+    content: "Um jogo de quebra-cabeça tão encantador! A curva de dificuldade é perfeita e o estilo artístico é adorável. Altamente recomendado para fãs de quebra-cabeças."
   },
   {
     user: gamer2,
-    game: "Pixel Runner",
+    game: "Corredor de Pixel",
     rating: 4,
-    content: "Fun and addictive! Great pixel art and smooth controls. Would love to see more character skins added."
+    content: "Divertido e viciante! Ótima pixel art e controles suaves. Adoraria ver mais skins de personagens adicionadas."
   },
   {
     user: gamer2,
-    game: "Farm Tycoon",
+    game: "Fazenda Tycoon",
     rating: 3,
-    content: "Decent farming sim but nothing revolutionary. It's fun for a while but lacks depth compared to other games in the genre."
+    content: "Simulador de fazenda decente, mas nada revolucionário. É divertido por um tempo, mas falta profundidade em comparação com outros jogos do gênero."
   },
 
   # Gamer 3 reviews
   {
     user: gamer3,
-    game: "Super Jump Bros",
+    game: "Super Pulo Bros",
     rating: 5,
-    content: "This brings back so many memories! A perfect homage to classic platformers with modern polish. Every level is expertly designed."
+    content: "Isso traz tantas memórias! Uma homenagem perfeita aos jogos de plataforma clássicos com polimento moderno. Cada nível é habilmente projetado."
   },
   {
     user: gamer3,
-    game: "Castle Defense",
+    game: "Defesa do Castelo",
     rating: 4,
-    content: "Solid tower defense game with good variety of towers and enemies. The strategic depth keeps it interesting."
+    content: "Jogo de defesa de torre sólido com boa variedade de torres e inimigos. A profundidade estratégica mantém o interesse."
   },
   {
     user: gamer3,
-    game: "Dungeon Quest",
+    game: "Cangaceiro Quest",
     rating: 5,
-    content: "One of the best roguelikes I've played! The risk-reward system is perfectly balanced. Can't stop playing!"
+    content: "Um dos melhores roguelikes que já joguei! O sistema de risco e recompensa é perfeitamente equilibrado. Não consigo parar de jogar!"
   }
 ]
 
