@@ -125,7 +125,7 @@ function Library() {
           {filteredEntries.map((entry) => (
             <Link
               key={entry.id}
-              to={`/games/${entry.game_id}`}
+              to={`/games/${entry.game?.id || entry.game_id}`}
               className="card group overflow-hidden hover:ring-2 hover:ring-primary-500/50 transition-all"
             >
               <div className="h-40 bg-gradient-to-br from-primary-600/20 to-accent-600/20 relative">
@@ -156,7 +156,7 @@ function Library() {
           {filteredEntries.map((entry) => (
             <Link
               key={entry.id}
-              to={`/games/${entry.game_id}`}
+              to={`/games/${entry.game?.id || entry.game_id}`}
               className="flex items-center gap-4 p-4 hover:bg-dark-700/50 transition-colors group"
             >
               <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-primary-600/20 to-accent-600/20 flex items-center justify-center flex-shrink-0">

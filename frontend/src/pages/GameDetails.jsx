@@ -79,7 +79,7 @@ function GameDetails() {
     try {
       const { data } = await api.get('/library_entries')
       const entries = Array.isArray(data) ? data : (data.library_entries || [])
-      const ownsGame = entries.some(entry => entry.game_id === parseInt(id))
+      const ownsGame = entries.some(entry => Number(entry.game_id) === Number(id))
       setOwned(ownsGame)
     } catch (error) {
       console.error('Error checking ownership:', error)
