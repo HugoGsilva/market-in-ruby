@@ -15,7 +15,7 @@ class PurchaseMailer < ApplicationMailer
 
     mail(
       to: @user.email,
-      subject: "Purchase Confirmation - #{@game.title}"
+      subject: "Confirmação de Compra - #{@game.title}"
     )
   end
 end

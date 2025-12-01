@@ -27,6 +27,7 @@ services:
     tty: true
     command: >
       bash -c "
+        rm -f /app/tmp/pids/server.pid &&
         bundle exec rails db:prepare &&
         bundle exec rails server -b 0.0.0.0
       "

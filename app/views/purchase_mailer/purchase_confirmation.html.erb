@@ -69,46 +69,46 @@
   </head>
   <body>
     <div class="header">
-      <h1>🎮 Purchase Confirmed!</h1>
+      <h1>🎮 Compra Confirmada!</h1>
     </div>
     
     <div class="content">
-      <p>Hello <%= @user.name %>,</p>
+      <p>Olá <%= @user.name %>,</p>
       
-      <p>Thank you for your purchase! Your game is now available for download.</p>
+      <p>Obrigado pela sua compra! Seu jogo já está disponível para download.</p>
       
       <h2 class="game-title"><%= @game.title %></h2>
       
       <div class="details">
         <div class="details-row">
-          <span class="label">Price Paid:</span>
+          <span class="label">Preço Pago:</span>
           <span><%= @price_paid.format %></span>
         </div>
         <div class="details-row">
-          <span class="label">Purchase Date:</span>
-          <span><%= @purchased_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+          <span class="label">Data da Compra:</span>
+          <span><%= @purchased_at.strftime("%d/%m/%Y às %H:%M") %></span>
         </div>
         <div class="details-row">
-          <span class="label">Transaction ID:</span>
+          <span class="label">ID da Transação:</span>
           <span>#<%= @library_entry.id %></span>
         </div>
       </div>
       
-      <p>Click the button below to download your game:</p>
+      <p>Clique no botão abaixo para baixar seu jogo:</p>
       
       <p style="text-align: center;">
-        <a href="<%= @download_url %>" class="download-btn">Download Game</a>
+        <a href="<%= @download_url %>" class="download-btn">Baixar Jogo</a>
       </p>
       
-      <p>Or copy this link: <a href="<%= @download_url %>"><%= @download_url %></a></p>
+      <p>Ou copie este link: <a href="<%= @download_url %>"><%= @download_url %></a></p>
       
-      <p>Enjoy your new game!</p>
+      <p>Divirta-se com seu novo jogo!</p>
       
-      <p>Best regards,<br>The IndieGameStore Team</p>
+      <p>Atenciosamente,<br>Equipe IndieGameStore</p>
     </div>
     
     <div class="footer">
-      <p>This email was sent from IndieGameStore. Please do not reply to this email.</p>
+      <p>Este e-mail foi enviado por IndieGameStore. Por favor, não responda a este e-mail.</p>
     </div>
   </body>
 </html>

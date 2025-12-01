@@ -73,6 +73,12 @@ class JwtAuthenticationMiddleware
     # GET /api/v1/games/:id/reviews are public
     return false if path.match?(%r{^/api/v1/games/\d+/reviews$}) && method == "GET"
 
+    # Rails internal routes (Mailers, Active Storage, etc) should be public in development
+    return false if path.start_with?("/rails/")
+
+    # Favicon and other static assets
+    return false if path == "/favicon.ico"
+
     # All other routes require authentication
     true
   end

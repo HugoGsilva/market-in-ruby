@@ -1,23 +1,23 @@
-Purchase Confirmed!
+Compra Confirmada!
 ==================
 
-Hello <%= @user.name %>,
+Olá <%= @user.name %>,
 
-Thank you for your purchase! Your game is now available for download.
+Obrigado pela sua compra! Seu jogo já está disponível para download.
 
-Game: <%= @game.title %>
+Jogo: <%= @game.title %>
 -------------------------------
-Price Paid: <%= @price_paid.format %>
-Purchase Date: <%= @purchased_at.strftime("%B %d, %Y at %I:%M %p") %>
-Transaction ID: #<%= @library_entry.id %>
+Preço Pago: <%= @price_paid.format %>
+Data da Compra: <%= @purchased_at.strftime("%d/%m/%Y às %H:%M") %>
+ID da Transação: #<%= @library_entry.id %>
 
-Download your game here:
+Baixe seu jogo aqui:
 <%= @download_url %>
 
-Enjoy your new game!
+Divirta-se com seu novo jogo!
 
-Best regards,
-The IndieGameStore Team
+Atenciosamente,
+Equipe IndieGameStore
 
 ---
-This email was sent from IndieGameStore. Please do not reply to this email.
+Este e-mail foi enviado por IndieGameStore. Por favor, não responda a este e-mail.
