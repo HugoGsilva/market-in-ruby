@@ -10,7 +10,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
+      - "3000:80"
     depends_on:
       db:
         condition: service_healthy
@@ -25,6 +25,8 @@ services:
       - SMTP_PASSWORD=${SMTP_PASSWORD:-}
       - SMTP_DOMAIN=${SMTP_DOMAIN:-example.com}
       - RAILS_SERVE_STATIC_FILES=true
+      - RAILS_FORCE_SSL=${RAILS_FORCE_SSL:-false}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-.indiegamestore.com,localhost,127.0.0.1}
     restart: unless-stopped
 
   # Frontend React (Production with Nginx)
