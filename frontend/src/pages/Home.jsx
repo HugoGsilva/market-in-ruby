@@ -69,28 +69,40 @@ function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-primary-900/50 via-dark-900 to-accent-900/30 py-16">
-        <div className="container-custom">
+      {/* Hero Section */}
+      <div className="relative py-20 lg:py-32 overflow-hidden">
+        {/* Background Image & Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/hero-bg.jpg"
+            alt="Hero Background"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-primary-900/85 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-dark-950/50 via-transparent to-transparent"></div>
+        </div>
+
+        <div className="container-custom relative z-10">
           <div className="text-center max-w-3xl mx-auto">
             <div className="flex justify-center mb-6">
-              <Gamepad2 className="h-16 w-16 text-primary-500" />
+              <Gamepad2 className="h-16 w-16 text-primary-200 drop-shadow-lg" />
             </div>
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-dark-50 mb-4">
-              Descubra Jogos <span className="text-primary-500">Incríveis</span>
+            <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4 drop-shadow-md">
+              Descubra Jogos <span className="text-primary-300">Incríveis</span>
             </h1>
-            <p className="text-dark-300 text-lg mb-8">
+            <p className="text-primary-100 text-lg mb-8 drop-shadow-sm">
               Explore nossa coleção de jogos independentes feitos com paixão por desenvolvedores talentosos
             </p>
 
             {/* Search Bar */}
             <div className="relative max-w-xl mx-auto">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-dark-400" />
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-dark-500" />
               <input
                 type="text"
                 placeholder="Buscar jogos..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="input pl-12 py-3 text-lg"
+                className="input pl-12 py-3 text-lg bg-white/95 border-none shadow-xl focus:ring-primary-400 text-dark-900 placeholder:text-dark-500"
               />
             </div>
           </div>
@@ -166,8 +178,8 @@ function Home() {
                       key={i + 1}
                       onClick={() => handlePageChange(i + 1)}
                       className={`px-4 py-2 rounded-lg font-medium transition-colors ${pagination.currentPage === i + 1
-                          ? 'bg-primary-600 text-white'
-                          : 'bg-dark-700 text-dark-300 hover:bg-dark-600'
+                        ? 'bg-primary-600 text-white'
+                        : 'bg-dark-700 text-dark-300 hover:bg-dark-600'
                         }`}
                     >
                       {i + 1}

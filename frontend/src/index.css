@@ -12,16 +12,26 @@
     --color-text-main: 74 55 40;
     --color-text-muted: 107 83 68;
     --color-text-title: 61 43 31;
+
+    /* Dynamic shades */
+    --color-dark-500: 168 153 142;
+    --color-dark-600: 196 185 176;
+    --color-dark-900: 232 228 222;
   }
 
   .dark {
-    /* Dark Mode */
-    --color-bg: 18 18 18;
-    --color-card: 30 30 30;
-    --color-border: 45 45 45;
-    --color-text-main: 224 224 224;
-    --color-text-muted: 160 160 160;
+    /* Dark Mode (Deep Matte / Zinc) */
+    --color-bg: 9 9 11;
+    --color-card: 24 24 27;
+    --color-border: 39 39 42;
+    --color-text-main: 244 244 245;
+    --color-text-muted: 161 161 170;
     --color-text-title: 255 255 255;
+
+    /* Dynamic shades */
+    --color-dark-500: 82 82 91;
+    --color-dark-600: 63 63 70;
+    --color-dark-900: 24 24 27;
   }
 
   body {

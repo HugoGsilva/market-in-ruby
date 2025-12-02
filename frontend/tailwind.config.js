@@ -43,11 +43,11 @@ export default {
           200: '#5d4a3b',
           300: '#705d4e',
           400: 'rgb(var(--color-text-muted) / <alpha-value>)', // Texto Secundário
-          500: '#a8998e',
-          600: '#c4b9b0',
+          500: 'rgb(var(--color-dark-500) / <alpha-value>)',
+          600: 'rgb(var(--color-dark-600) / <alpha-value>)',
           700: 'rgb(var(--color-border) / <alpha-value>)', // Bordas
           800: 'rgb(var(--color-card) / <alpha-value>)', // Cards
-          900: '#e8e4de',
+          900: 'rgb(var(--color-dark-900) / <alpha-value>)',
           950: 'rgb(var(--color-bg) / <alpha-value>)', // Fundo
         },
         // Mel - Destaque/Preços (#e8b86d)

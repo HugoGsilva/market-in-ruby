@@ -18,14 +18,13 @@ function GameCard({ game }) {
   return (
     <Link to={`/games/${game.id}`} className="card-hover group">
       {/* Game Image Placeholder */}
-      <div className="aspect-video bg-gradient-to-br from-primary-600/30 via-dark-800 to-accent-600/20 relative overflow-hidden">
+      {/* Game Image Placeholder */}
+      <div className="aspect-video bg-primary-100 dark:bg-dark-800 relative overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-5xl font-display font-bold text-primary-500/30 group-hover:text-primary-400/50 transition-all duration-300 group-hover:scale-110">
+          <span className="text-5xl font-display font-bold text-primary-300 dark:text-dark-600 group-hover:text-primary-400 transition-all duration-300 group-hover:scale-110">
             {game.title?.charAt(0)}
           </span>
         </div>
-        {/* Glow effect on hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60" />
         {/* Price Badge */}
         <div className="absolute top-2 right-2">
           <span className={`px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm ${formatPrice(game.price) === 'Grátis'
