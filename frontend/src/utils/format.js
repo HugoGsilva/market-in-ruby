@@ -12,17 +12,40 @@ export const formatPrice = (price) => {
     if (price.amount === 0) {
       return 'Grátis'
     }
-    // Use formatted if available, otherwise calculate from cents
-    if (price.formatted) {
-      return `R$ ${price.formatted.replace(' $', '').replace('$', '')}`
+
+    const amount = price.amount / 100
+    const currency = price.currency || 'BRL'
+
+    // Standardize symbols
+    const symbols = {
+      'USD': '$',
+      'EUR': '€',
+      'BRL': 'R$'
     }
-    return `R$ ${(price.amount / 100).toFixed(2)}`
+
+    const symbol = symbols[currency] || currency
+
+    // Format number with pt-BR locale (comma for decimals)
+    const formattedNumber = new Intl.NumberFormat('pt-BR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(amount)
+
+    return `${symbol} ${formattedNumber}`
   }
-  // Handle string/number format
+
+  // Handle string/number format (assume BRL if just a number)
   if (!price || price === '0.00' || price === 0 || price === '0') {
     return 'Grátis'
   }
-  return `R$ ${parseFloat(price).toFixed(2)}`
+
+  // If it's a simple number/string, format as BRL
+  const formattedNumber = new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(parseFloat(price))
+
+  return `R$ ${formattedNumber}`
 }
 
 /**
