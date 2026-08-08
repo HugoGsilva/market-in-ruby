@@ -1,0 +1,388 @@
+---
+name: codebase-cleanup
+description: Full three-phase codebase cleanup — removes dead code (knip/vulture/cargo-udeps), consolidates shallow modules and reorganizes the folder structure, running autonomously with atomic commits and automatic rollback. Use WHENEVER the user mentions cleaning up, organizing, tidying or refactoring the project, or says "dar uma faxina" or "dá uma limpada"; talks about dead code, orphan files, unused dependencies, tech debt, messy folders, confusing structure or a bloated codebase; asks to "give the codebase a deep clean", to "reorganiza essas pastas", or for an audit or health check; or says the repo "grew too big", "is hard to navigate", "cresceu demais" or "tem coisa que ninguém usa". Also use when the user wants only one of the three phases on its own. Do NOT use for formatting or lint, vulnerable dependency updates, bundle size optimization, database cleanup or git history rewriting.
+---
+
+# Codebase Cleanup
+
+Codebase cleanup in three sequential phases. The order is not negotiable:
+
+**Clear out the dead → decide the boundaries → move the files.**
+
+In reverse order you reorganize garbage into pretty folders and then find out
+half of it should not exist. Each phase removes the noise that would get in the
+next one's way: the module graph is only trustworthy once the dead code is
+gone, and folders only make sense once module boundaries have stabilized.
+
+## Operating principle
+
+Do as much as possible without asking. The user installed this skill to avoid
+typing fifteen commands — every unnecessary confirmation is a design failure,
+not a courtesy.
+
+What makes this safe is not asking, it is the structure of the work: a
+dedicated branch, atomic commits per category, and a green gate (typecheck +
+tests) before every commit. If something breaks, the rollback is to discard
+whatever is not committed yet with `git restore --staged --worktree .` —
+without asking anyone, because the previous commit was already correct. Since every
+commit only happens on a green gate, HEAD is always a good state, and restoring
+the tracked files to HEAD is equivalent to a full rollback (never use
+`git reset --hard` or `git clean`: restore covers the case and survives
+environments with hooks that block destructive commands).
+
+**If a security hook blocks a command from the protocol** (rollback, branch
+creation, file deletion), do not work around it: record the pending item in
+`CLEANUP_PROGRESS.md`, hand the ready-to-run command to the user and move on to
+the next step that does not depend on it. A guard is environment policy, not an
+obstacle.
+
+There is **one mandatory checkpoint** in the entire pipeline (phase 2, choosing
+the consolidation candidate). Everything else runs on its own.
+
+---
+
+## Step 0 — Calibrate autonomy
+
+Before anything else, measure the safety net. The autonomy level is a function
+of it, not a preference.
+
+```bash
+git status --porcelain                    # clean working tree?
+git rev-parse --abbrev-ref HEAD           # current branch
+[ -f package.json ] && grep -E '"(test|typecheck|lint|build)"' package.json
+```
+
+Run the baseline gate with `scripts/gate.sh` (path relative to this skill's
+directory; it accepts the project directory as an argument) and classify. The
+script detects the stack from the root manifest — `package.json`, `go.mod`,
+`Cargo.toml`, `pyproject.toml`/`setup.cfg`, `pom.xml`/`build.gradle`,
+`Gemfile`, `sln`/`csproj`/`fsproj` — and runs typecheck and tests for each one
+it finds (compiling counts as typecheck).
+
+Classify by the `[gate] checks=...` line, which lists what actually ran, and
+not by the exit code alone: GREEN requires `typecheck` and `test` in the list;
+a partial list caps at YELLOW, and the script itself says so. Exit 0 =
+everything that ran passed; 1 = something failed; 3 = no runnable check **or**
+some detected stack had no toolchain (`PARTIAL` — including in a polyglot repo
+where another stack passed). In the exit-3 cases, finish the gate by hand
+before classifying.
+
+| Signal | Level | Behavior |
+|---|---|---|
+| Typecheck **and** tests pass | **GREEN** | Runs phases 1 and 3 in full without asking. Phase 2 stops at the checkpoint. |
+| Tests exist but fail, or typecheck only | **YELLOW** | Runs phase 1 (deps and orphan files only, **not** exports). Stops before phase 2 and reports. |
+| No tests and no typecheck | **RED** | Diagnoses only. Does not delete, does not move, does not commit. Delivers a report. |
+
+If the baseline is already broken, **fix it or warn before touching
+anything**. You need an initial green to distinguish what you broke from what
+was already broken.
+
+Announce the detected level in one line and move on. Do not ask permission for
+the level.
+
+```bash
+git checkout -b cleanup/$(date +%Y%m%d)
+```
+
+## Step 0.1 — Persistent state
+
+Create `CLEANUP_PROGRESS.md` at the root and keep it updated at the end of
+every step. Phases are separated by `/clear` (dirty context from one phase
+degrades the next), so this file is what allows resuming without the user
+re-explaining anything.
+
+```markdown
+# Cleanup Progress
+Branch: cleanup/20260808 · Level: GREEN · Started: 2026-08-08
+
+- [x] Phase 1.1 — knip hints down to zero (3 rounds)
+- [x] Phase 1.2 — deps removed (7) · commit a3f9c21
+- [ ] Phase 1.3 — orphan files
+...
+## Decisions
+- `lodash.merge` kept: used by a build script outside the graph
+## Pending for the human
+- (none)
+```
+
+When invoked, **always read this file first**. If it exists, resume where it
+stopped instead of starting over.
+
+## Step 0.2 — Single session or subagents
+
+Full pipeline on a real repo: if the environment has subagents, run as
+orchestrator — each phase goes to an implementation subagent with disposable
+context, which is the same effect as `/clear` without depending on the user
+remembering. Single-phase request or small repo: single session, no
+orchestration.
+
+The contract of each delegation:
+
+- the path to this skill (the subagent reads SKILL.md and follows it, with
+  references/ and scripts/ alongside) and the path to the repo;
+- the instruction to read `CLEANUP_PROGRESS.md` before anything else;
+- the scope of **one** phase — step 1.5 belongs to the phase 1 delegation
+  (the `/clear` at its end is the phase 1 → phase 2 boundary), and phase 2
+  becomes two delegations: the survey returns the candidates, the
+  implementation only starts after the user's choice;
+- returning a summary of what it did, with `CLEANUP_PROGRESS.md` updated as the
+  canonical state.
+
+Step 0 (calibrating the level, creating the branch) and the phase 2 checkpoint
+stay with the orchestrator — a subagent does not talk to the user. Level and
+branch reach the subagents ready-made, through `CLEANUP_PROGRESS.md`.
+
+---
+
+# PHASE 1 — Dead or alive
+
+Goal: separate what is real code from what can disappear.
+
+Do not use LLM judgment as the judge here. Use a tool, and interpret the
+result. "This file looks unused" is a guess; "no entry point reaches this file
+in the module graph" is a fact.
+
+For non-JS/TS stacks, read `references/other-stacks.md`. The rest of this phase
+assumes JS/TS (step 1.5 names its own fallback for other stacks).
+
+## 1.1 Configure knip until the hints reach zero
+
+Run `npx knip` with no config at all first. knip has plugins for the vast
+majority of the ecosystem's tools (Next, Vitest, ESLint, Playwright, and dozens
+of others) that read their configuration and work out entry points on their own
+— writing config before seeing what it already knows is wasted work.
+
+**Handle the configuration hints before looking at any finding.** Hints mean
+knip could not resolve a dependency, plugin or entry file — that is, the graph
+is incomplete and every finding derived from it is suspect. A good chunk of the
+"unused files" list evaporates on its own once the hints are gone.
+
+Iterate on your own: write `knip.json`, run again, adjust, repeat. Do not show
+every round to the user — report at the end how many rounds it took and how
+many findings disappeared.
+
+Configuration details (entry, project, paths, monorepo, when to use each
+`ignore*`) are in `references/knip-config.md`. Read it before writing the file.
+
+The rule that saves the most rework: **do not use the `ignore` option.** It
+does not exclude anything from the analysis, it only hides the report —
+creating a blind spot. If something shows up wrong, the fix is to teach the
+graph (entry, project, paths, plugin), not to silence the output.
+
+## 1.2 Run in production mode
+
+```bash
+npx knip --production --reporter json > knip-report.json
+```
+
+Production mode excludes tests and devDependencies automatically. That matters
+because a function imported only by a test is technically alive, but it is dead
+as far as the application is concerned — and that is exactly the code you want
+to find.
+
+Never exclude tests with `ignore` to get the same effect.
+
+## 1.3 Delete in atomic commits, one per category
+
+Run all three without asking (GREEN level) or the first two (YELLOW). Each one
+is: delete → gate → commit. For the gate, use `scripts/gate.sh` (it detects the
+stack and the package manager and runs typecheck + tests in the right order);
+if it exits with code 3, run the stack's equivalent commands by hand.
+
+```
+1. unused deps        → "chore: remove unused deps"
+2. orphan files       → "chore: remove orphan files"
+3. dead exports       → "chore: remove dead exports"
+```
+
+Kept separate because if something breaks in production two weeks from now, the
+user needs to revert *one* commit — not a 400-file cleanup.
+
+**If the gate fails:** `git restore --staged --worktree .`, record the category
+as failed in `CLEANUP_PROGRESS.md` along with the error, and **move on to the
+next category**.
+Do not stop the entire pipeline and do not try to fix it — if typecheck broke,
+knip was wrong about that category, and the useful information is which
+category, not a patch.
+
+Do not run `knip --fix` until the config has settled for two or three rounds
+with no surprises.
+
+## 1.4 Full audit
+
+With the garbage gone, the graph is clean and the audit becomes precise.
+Follow the protocol in `references/audit.md` — nine dimensions with
+`file:line` citations, severity and effort per finding, and the deliverable
+template for `TECH_DEBT_AUDIT.md`. The protocol is distilled from ksimback's
+tech-debt-audit (MIT; credited in the README), so no other skill needs to be
+installed for this step.
+
+Always include a **"looks bad but is fine"** section — the calls you considered
+making and decided not to make, with the reason. If that section comes out
+empty, the audit did not look deep enough and you must go back.
+
+Commit the report (GREEN/YELLOW; at RED nothing is committed — it goes into
+the final report instead). Update `CLEANUP_PROGRESS.md`.
+
+## 1.5 Duplicate functions (report only)
+
+Goal: functions with different names doing the same thing — duplicated
+intent. This runs here for a reason: earlier, the pair list would be full of
+code that 1.2–1.3 was about to delete anyway; later is too late, because
+these pairs are the best input the phase 2 survey will get. A 90% pair across
+two folders is a more obvious consolidation candidate than anything depth
+analysis surfaces alone.
+
+For JS/TS the ladder is: `similarity-ts` (AST comparison per function) if it
+is on PATH, else `npx fallow dupes` (no install needed); other stacks fall
+back to `jscpd`. Tools, flags, thresholds and the report format are in
+`references/duplication.md` — read it before running anything.
+
+**The churn rule.** High similarity is not a verdict. Check whether the pair
+changes together in git history: pairs that co-change are real duplication
+and become phase 2 candidates; pairs that evolve independently are structural
+coincidence — two domains that will diverge, where abstracting early costs
+more than duplicating. Record those as "left alone on purpose" with the churn
+evidence.
+
+Nothing is merged or deleted in this step — which of two duplicate functions
+survives is a naming-and-intent decision, and that belongs to the phase 2
+checkpoint. Commit the report (`chore: duplication survey`) on GREEN/YELLOW;
+at RED nothing is committed and the pair table goes into the final report
+instead. Update `CLEANUP_PROGRESS.md`. Step 1.5 closes phase 1: **tell the
+user to run `/clear` before phase 2.**
+
+---
+
+# PHASE 2 — Consolidate modules
+
+Goal: find out where "these three modules should be one".
+
+Read `references/phase-2-consolidation.md` for the full survey protocol and the
+analysis vocabulary.
+
+## The irreducible checkpoint
+
+This is the only point in the pipeline that requires the human, and it is worth
+explaining why: consolidating modules changes responsibility boundaries, and
+that is a decision about the *domain*, not about the code. Green tests do not
+prove the new boundary is the right one — they prove the behavior did not
+change, which is a different thing.
+
+Keep the cost of the checkpoint to a minimum:
+
+1. Present **at most 5 candidates** ranked by confidence.
+2. For each one: which modules, why they are shallow, what it becomes
+   afterwards, and the risk of touching it.
+3. **Recommend one** explicitly, with the reason in a single sentence.
+4. Ask **one** question: which one to go with. Do not run a multi-round
+   interview.
+
+If the user answers "go" or equivalent, proceed with your recommendation.
+
+## Decision criterion: the deletion test
+
+Imagine deleting the module. If the complexity disappears, it was pass-through
+and should be consolidated. If the complexity reappears spread across N
+callers, it was paying for itself and should stay.
+
+A shallow module is one whose interface is almost as complex as what it hides —
+the cost of learning the interface approaches the cost of simply reading the
+implementation. Consolidate clusters of small, tightly coupled modules, not
+large isolated files (a large file is a phase 1 problem, and a large module
+with a simple interface is exactly what you *want*).
+
+## Implementation
+
+After the choice, run on your own: one module at a time, typecheck and tests
+between each step, one commit per consolidation. Same rollback protocol as
+phase 1.
+
+**One candidate per session.** Do not stack two — the second refactor inherits
+the dirty context of the first and the error rate goes up.
+
+Update `CLEANUP_PROGRESS.md`. Recommend `/clear` before phase 3.
+
+---
+
+# PHASE 3 — Folder structure
+
+Goal: readable organization of directories and files.
+
+It comes last because consolidating modules changes what the folders should be.
+Moving a file before deciding the boundary is guaranteed rework.
+
+Read `references/phase-3-structure.md` for the organization patterns and how to
+choose between them.
+
+## Diagnosis first, moves after
+
+Produce a phased plan before moving anything: a map of the current structure,
+circular dependencies, god modules, leaking abstractions, and the target
+structure with a rationale. Only then execute.
+
+## Autonomous execution
+
+GREEN level runs the whole plan without asking. One folder per commit:
+
+```bash
+git mv src/utils/format.ts src/features/billing/format.ts   # always git mv
+```
+
+`git mv` preserves history — `rm` + `create` destroys that file's `git blame`,
+which is precisely the information someone will want six months from now.
+
+Prefer updating **path aliases** over rewriting 200 imports. If the project
+uses `@/features/*`, moving a folder can be one line in the tsconfig instead of
+a 3,000-line diff.
+
+Typecheck at the end of each folder. Failed: `git restore --staged --worktree .`,
+record it, next folder.
+
+---
+
+## Rules that apply to the whole pipeline
+
+**`/clear` between phases.** Not optional. Accumulated context from the
+previous phase degrades the judgment of the next one, and
+`CLEANUP_PROGRESS.md` exists so that this costs nothing.
+
+**Never merge two steps.** "Configure knip and delete whatever it finds" is how
+you delete a route handler registered by convention that knip did not know
+about. The separation between configuring, verifying and deleting is what
+prevents that.
+
+**A red gate means rollback, not repair.** If typecheck or tests fail, the
+previous commit was already correct. Revert, record, move on. Trying to fix it
+turns a cleanup into an unsolicited debugging session.
+
+**Never force push, never commit on main.** All the work lives on the cleanup
+branch. Merging is the user's decision, on their own schedule.
+
+## Final report
+
+When wrapping up (or when interrupted), deliver:
+
+```markdown
+## Cleanup — summary
+Branch: `cleanup/YYYYMMDD` · Level: GREEN · N commits
+
+| Phase | Result |
+|---|---|
+| 1 — dead code | 7 deps, 23 files, 41 exports removed |
+| 1.5 — duplicate functions | 6 pairs found, 2 real (churn), 4 left alone |
+| 2 — consolidation | 3 modules → 1 (`src/billing/`) |
+| 3 — structure | 4 folders reorganized, 2 cycles broken |
+
+### Revert anything
+`git revert <sha>` — commits are atomic per category.
+
+### Failed / not done
+- dead exports: typecheck broke in `src/api/routes.ts` (dynamic import)
+
+### Pending your decision
+- (nothing)
+```
+
+If the level was RED, the report is diagnosis only: list what you would do and
+what needs to exist (tests, typecheck) to make it possible.

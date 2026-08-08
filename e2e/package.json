@@ -1,0 +1,12 @@
+{
+  "name": "indie-game-store-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "screenshots": "node capture-screenshots.mjs",
+    "test": "node capture-screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}
