@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["src/main.jsx", "index.html"],
+  "project": ["src/**/*.{js,jsx}"],
+  "ignoreDependencies": [],
+  "vite": true
+}

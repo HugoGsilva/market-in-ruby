@@ -93,3 +93,9 @@ Thumbs.db
 
 # Ignore Docker init file (only used for initial setup)
 /docker-compose.init.yml
+
+# Frontend / e2e local deps and builds
+/frontend/node_modules
+/frontend/dist
+/e2e/node_modules
+/artifacts
