@@ -22,8 +22,9 @@ RUN npm run build
 # Production stage
 FROM nginx:alpine
 
-# Copy custom nginx config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Template is rendered on startup so API_UPSTREAM can point at the API service
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+ENV API_UPSTREAM=market-api-zpvghg
 
 # Copy built assets from builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
