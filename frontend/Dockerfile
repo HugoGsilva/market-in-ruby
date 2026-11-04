@@ -12,6 +12,10 @@ RUN npm install
 # Copy source files
 COPY . .
 
+# Baked into the Vite bundle at build time
+ARG VITE_API_URL=http://127.0.0.1:3000
+ENV VITE_API_URL=$VITE_API_URL
+
 # Build the app
 RUN npm run build
 
